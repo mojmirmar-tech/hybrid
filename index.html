@@ -872,6 +872,52 @@ html{touch-action:manipulation}
 @keyframes swl{from{opacity:.35;transform:translateX(28px)}to{opacity:1;transform:none}}
 @keyframes swr{from{opacity:.35;transform:translateX(-28px)}to{opacity:1;transform:none}}
 .hero-today{border:0;border-radius:999px;background:var(--brand);color:var(--onacc);font:700 12px var(--ff);height:28px;padding:0 12px;cursor:pointer;margin-left:8px}
+/* ===== v15 additions ===== */
+.mtb{cursor:pointer;-webkit-tap-highlight-color:transparent}.mt3.mtb:active,.mcl.mtb:active{transform:scale(.97)}
+.mbk{display:flex;gap:6px;overflow-x:auto;margin:0 -20px 12px;padding:2px 20px 6px;scrollbar-width:none}.mbk::-webkit-scrollbar{display:none}.mbk .chip{flex:none}
+.mbh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:var(--bg2);margin-bottom:10px}.mbh span{font:700 12px var(--ff);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);flex:1 1 100%}
+.mbh b{font:400 30px/1 var(--fh)}.mbh em{font-style:normal;color:var(--mut);font-weight:600;font-size:13px}
+.mbr2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 2px;border-bottom:1px solid var(--line)}.mbr2:last-child{border:0}
+.mbn b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mbn small,.mbv small{color:var(--mut);font-size:12px}.mbv{text-align:right}.mbv b{display:block;font-weight:800;font-variant-numeric:tabular-nums}
+.mbb{grid-column:1/-1;height:4px;border-radius:3px;background:var(--chip);overflow:hidden;margin-top:4px}.mbb i{display:block;height:100%;background:var(--brand);border-radius:3px}
+.enl{margin:10px 0 0;font:600 12.5px/1.45 var(--ff);color:var(--mut);cursor:pointer}.enl em{display:block;font-style:normal;color:var(--brand);margin-top:2px}
+.enc{margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:var(--bg2)}
+.enr{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.enr span{min-width:0}.enr small{display:block;color:var(--mut);font-size:11.5px}.enr b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.enr.tot{border:0;padding-top:10px}.enr.tot span{font-weight:800}.enr.tot b{font:400 22px var(--fh);color:var(--brand)}
+/* gym notes + swipe */
+.wnb{margin-left:6px}
+.wxns{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}
+.wxnt{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;border:0;border-radius:12px;padding:9px 12px;background:var(--chip);color:var(--ink);font:500 13px/1.4 var(--ff);cursor:pointer}
+.wxnt .ic{width:15px;height:15px;flex:none;margin-top:2px;color:var(--mut)}.wxnt.pin{background:color-mix(in srgb,var(--brand) 14%,transparent)}.wxnt.pin .ic{color:var(--brand)}
+.wxnt.sum{cursor:default;margin:2px 0 8px}
+.hsn{display:flex!important;gap:5px;align-items:flex-start;color:var(--ink)!important;margin-top:4px;white-space:normal}.hsn .ic{width:13px;height:13px;flex:none;margin-top:2px}
+.xpin{cursor:pointer;background:color-mix(in srgb,var(--brand) 10%,var(--card))}.xph{display:flex;align-items:center;gap:8px;color:var(--brand)}.xph b{flex:1;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase}.xph .ic{width:16px;height:16px}.xpin p{margin:8px 0 0;white-space:pre-wrap;line-height:1.45}
+.wx{overflow:hidden}.ws{position:relative;touch-action:pan-y}
+.ws.swp::after{content:attr(data-del);position:absolute;top:0;bottom:0;left:calc(100% + 8px);width:140px;border-radius:14px;background:var(--bad);color:#fff;display:flex;align-items:center;padding-left:18px;font:800 14px var(--ff)}
+/* time segments */
+.tseg{display:flex;align-items:center;gap:6px}.tseg input{width:64px;text-align:center}.tseg span{font-weight:800;color:var(--mut)}
+/* running log */
+.rlc{border:1px solid color-mix(in srgb,var(--brand) 25%,transparent)}
+.rlh{display:flex;gap:12px;align-items:center}.rli{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--brand)}.rli .ic{width:20px;height:20px}
+.rlh b{display:block;font:400 22px/1.1 var(--fh);text-transform:uppercase}.rlh small{color:var(--mut);font-size:12.5px}
+.rlx{display:block;width:100%;text-align:left;border:0;border-radius:14px;background:var(--bg2);color:var(--ink);padding:11px 14px;margin:12px 0 0;font:inherit;cursor:pointer}.rlx small{display:block;color:var(--mut);font-size:12px;margin-bottom:2px}.rlx b{display:block;font-weight:700;font-size:14px}
+.rlb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}.rlb .btn{display:flex;align-items:center;justify-content:center;gap:8px}.rlb .btn .ic{width:18px;height:18px}
+.rlf{margin-bottom:12px}
+.rle{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;margin-bottom:10px}
+.rled{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.rled b{font-weight:800;text-transform:capitalize}.rled span{color:var(--mut);font-size:12.5px;font-weight:600}
+.rlbl{font-weight:600;font-size:14.5px;padding:3px 0}.rlbl.dim{opacity:.45}
+.rlm{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.rlm .pill{font-size:12px}
+.rlsp{margin-top:12px}
+.rlbk{padding:16px}.rlbh{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.rlty{flex:1;display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;border:0;border-radius:14px;background:var(--bg2);color:var(--ink);padding:10px 14px;font:inherit;cursor:pointer}
+.rlty small{grid-column:1;color:var(--mut);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.rlty b{grid-column:1;font:400 24px/1.15 var(--fh)}.rlty .ic{grid-row:1/3;grid-column:2}
+.rlrow{display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px;font-weight:700}
+.stp{display:flex;align-items:center;gap:4px;background:var(--bg2);border-radius:999px;padding:4px}.stp button{width:40px;height:40px;border:0;border-radius:50%;background:var(--chip);color:var(--ink);font:800 20px var(--ff);cursor:pointer}.stp b{min-width:52px;text-align:center;font:400 22px var(--fh)}
+.seg2{display:flex;background:var(--bg2);border-radius:12px;padding:4px;gap:4px;margin:0 0 12px}.seg2 button{flex:1;height:38px;border:0;border-radius:9px;background:transparent;color:var(--mut);font:700 13.5px var(--ff);cursor:pointer}.seg2 button[aria-pressed="true"]{background:var(--brand);color:var(--onacc)}
+.rlpl label{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin:0 0 6px}
+.rlpg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}.rlpg>div{display:flex;align-items:center;gap:6px}.rlpg small{width:22px;color:var(--mut);font-weight:700}.rlpg .tseg input{width:52px}
+label.tg{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-weight:600;font-size:14px;cursor:pointer}label.tg input{width:22px;height:22px;accent-color:var(--brand)}
+.rlcalc{margin-top:10px;font-size:13px;color:var(--mut)}.rlcalc b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1522,17 +1568,17 @@ const gearOpts=sp=>{const ok=sp==='run'||sp==='walk'?['shoes']:sp==='bike'?['bik
 const gname=r=>{const g=S.gear.find(g=>String(g.id)===String(r.gear));return g?g.name:(r.shoes||'')};
 const ACT=[1.2,1.375,1.55,1.725,1.9];
 function ageOf(bd){if(!bd)return 0;const b=new Date(bd+'T12:00:00'),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))a--;return a}
-function calc(){const p=S.prof,a=ageOf(p.bd);if(!p.sex||!p.h||!p.w||!p.bd||a<=0)return null;const bmr=10*p.w+6.25*p.h-5*a+(p.sex==='m'?5:-161);return{a,bmr,tdee:bmr*ACT[p.act==null?2:p.act]}}
-function plan_(c){const p=S.prof,adj={cut:-.15,bulk:.1,maint:0,recomp:0,perf:.05}[p.goal]||0,pk={cut:2.2,bulk:1.8,maint:1.6,recomp:2,perf:1.6}[p.goal]||1.6;let k=c.tdee*(1+adj);if(adj<0)k=Math.max(k,c.bmr);k=Math.round(k/10)*10;const pr=Math.round(p.w*pk),f=Math.round(k*.25/9),cb=Math.max(0,Math.round((k-pr*4-f*9)/4));return{kcal:k,p:pr,c:cb,f,fib:Math.max(25,Math.round(k/1000*14))}}
+function calc(){const p=S.prof,a=ageOf(p.bd);if(!p.sex||!p.h||!p.w||!p.bd||a<=0)return null;const bmr=10*p.w+6.25*p.h-5*a+(p.sex==='m'?5:-161);return{a,bmr,tdee:bmr*LIFE[p.life==null?1:p.life]/.9}}
+function plan_(c){const p=S.prof,adj={cut:-.15,bulk:.1,maint:0,recomp:0,perf:.05}[p.goal]||0,pk={cut:2.2,bulk:1.8,maint:1.6,recomp:2,perf:1.6}[p.goal]||1.6;const E0=nuEnergy(D);let k=E0?E0.K:c.tdee*(1+adj);if(!E0&&adj<0)k=Math.max(k,c.bmr);k=Math.round(k/10)*10;const pr=Math.round(p.w*pk),f=Math.round(k*.25/9),cb=Math.max(0,Math.round((k-pr*4-f*9)/4));return{kcal:k,p:pr,c:cb,f,fib:Math.max(25,Math.round(k/1000*14))}}
 function spark(v,c){if(v.length<2)return'';const mn=Math.min(...v),mx=Math.max(...v),w=240,h=36;return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" aria-hidden="true"><polyline points="${v.map((x,i)=>(i/(v.length-1)*(w-8)+4)+','+(h-4-(mx===mn?.5:(x-mn)/(mx-mn))*(h-8))).join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
-function saveProf(){S.prof=Object.assign({},S.prof,{name:val('pfn'),sex:val('pfs'),h:num('pfh'),w:num('pfw'),tw:num('pft'),bd:val('pfd'),act:Number(val('pfa')),goal:val('pfg')});save();render()}
+function saveProf(){S.prof=Object.assign({},S.prof,{name:val('pfn'),sex:val('pfs'),h:num('pfh'),w:num('pfw'),tw:num('pft'),bd:val('pfd'),life:Number(val('pfl')),goal:val('pfg')});save();render()}
 function useGoals(){const c=calc();if(!c)return;const g=plan_(c);S.goals={kcal:g.kcal,p:g.p,c:g.c,f:g.f,fib:g.fib};S.gAuto=true;save();render()}
 function addIb(){const w=num('ibw');if(w<=0){document.getElementById('ibw').focus();return}S.ib.push({id:uid(),date:val('ibd')||D,w,smm:num('ibs'),fm:num('ibf'),pbf:num('ibp'),bmr:num('ibb'),vfl:num('ibv'),tbw:num('ibt')});save();render()}
 function vProf(){
   const p=S.prof,c=calc(),sel=(a,v)=>a.map(([k,l])=>`<option value="${k}" ${String(v)===String(k)?'selected':''}>${l}</option>`).join('');
   let res=`<div class="card"><div class="empty">${t('needProf')}</div></div>`;
   if(c){const lastB=[...S.ib].filter(x=>x.bmr>0).sort((a,b)=>b.date.localeCompare(a.date))[0];
-    res=`<div class="card"><div class="stat"><div><b>${Math.round(c.bmr)} kcal</b><span>${t('bmrT')}</span></div><div><b>${Math.round(c.tdee)} kcal</b><span>${t('tdee')}</span></div><div><b>${c.a} ${t('years')}</b><span>${t('age')}</span></div>${lastB?`<div><b>${Math.round(lastB.bmr)} kcal</b><span>${t('ibBmr')}</span></div>`:''}</div>`;
+    res=`<div class="card"><div class="stat"><div><b>${Math.round(c.bmr)} kcal</b><span>${t('bmrT')}</span></div><div><b>${Math.round(c.tdee)} kcal</b><span>${t('enBaseT')}</span></div><div><b>${c.a} ${t('years')}</b><span>${t('age')}</span></div>${lastB?`<div><b>${Math.round(lastB.bmr)} kcal</b><span>${t('ibBmr')}</span></div>`:''}</div>`;
     if(c.a>=18){const g=plan_(c);res+=`<div class="note" style="margin:14px 0 4px"><b>${t('target')} · ${t(p.goal)}</b></div><div class="row"><span>${g.kcal} kcal</span><span>${t('prot')[0]} ${g.p} · ${t('carb')[0]} ${g.c} · ${t('fat')[0]} ${g.f} · ${t('fibS')} ${g.fib} g</span></div><div style="margin-top:10px"><button class="btn" onclick="useGoals()">${t('useGoals')}</button></div>`}else res+=`<div class="note">${t('under18')}</div>`;
     res+=`<div class="note">${t('disc')}</div></div>`}
   const L=[...S.ib].sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
@@ -1546,7 +1592,7 @@ function vProf(){
   <div class="w2"><label for="pfh">${t('height')}</label><input id="pfh" inputmode="decimal" value="${p.h||''}"></div>
   <div class="w2"><label for="pfw">${t('kg')}</label><input id="pfw" inputmode="decimal" value="${p.w||''}"></div>
   <div class="w4"><label for="pft">${t('twTgT')}</label><input id="pft" inputmode="decimal" value="${p.tw||''}" placeholder="–"><div class="note">${t('twTgN')}</div></div>
-  <div class="w4"><label for="pfa">${t('act')}</label><select id="pfa">${sel([0,1,2,3,4].map(i=>[i,t('act'+i)]),p.act)}</select></div>
+  <div class="w4"><label for="pfl">${t('lifeT')}</label><select id="pfl">${sel([0,1,2,3].map(i=>[i,t('life'+i)]),p.life==null?1:p.life)}</select><div class="note">${t('lifeN')}</div></div>
   <div class="w4"><label for="pfg">${t('goal')}</label><select id="pfg">${sel(['cut','bulk','maint','recomp','perf'].map(k=>[k,t(k)]),p.goal)}</select></div>
   <div class="w4"><button class="btn" onclick="saveProf()">${t('saveProf')}</button></div></div></div>${res}
   <h2>${t('ibT')}</h2><div class="card"><div class="f">
@@ -2025,6 +2071,7 @@ function wEdit(id){
   sets.forEach(s=>{let x=a.exs[a.exs.length-1];
     if(!x||exId(x.ex)!==exId(s.ex)||(x.ss||0)!==(s.ss||0)){x={id:uid(),ex:s.ex,ss:s.ss||0,rest:undefined,rh:'',sets:[]};a.exs.push(x)}
     x.sets.push({id:uid(),kg:s.kg,reps:s.reps,rpe:s.rpe||'',ty:s.ty||'n',done:true,rs:s.rs||0})});
+  if(w&&w.xn)a.exs.forEach(x=>{const v=w.xn[exId(x.ex)];if(v)x.note=v});
   S.act=a;D=a.date;wBase={};wPvC={};save();wlOn();gv='main';gStack=[];render();window.scrollTo(0,0)}
 function wRepeat(id){
   if(S.act){toast(t('g_busy'));return}
@@ -2051,7 +2098,7 @@ function wExHtml(i){
   const cols=tm?(rp?'32px 56px 1fr 44px 38px':'32px 56px 1fr 38px'):(rp?'32px 56px 1fr 1fr 44px 38px':'32px 56px 1fr 1fr 38px');
   const rl=x.rest!==undefined?(x.rest>0?hms(x.rest):t('g_off')):(a.restOn?hms(G.rest):t('g_off')),ron=x.rest!==undefined?x.rest>0:!!a.restOn;
   let h=`<div class="wxh"><button class="wxn" onclick="gvGo('exd',${gkI(exId(x.ex))})">${esc(exLbl(x.ex))}</button>${ssi?`<span class="ssl">${ssi.t}</span>`:''}${exPl(x.ex)?`<button class="ib2" aria-label="${t('g_plates')}" onclick="plOpen(${i})">${IC.plate}</button>`:''}<button class="ib2" aria-label="${t('g_menu')}" onclick="wxMenu(${i})">${IC.more}</button></div>
-  <div class="wxm">${e?esc(mus(e[2])):''}${eq?' · '+esc(eq):''}</div><button class="wrt ${ron?'on':''}" onclick="wxRest(${i})" aria-label="${t('g_exRest')}">${IC.timer}<span>${t('g_restSets')}</span><b>${rl}</b></button>
+  <div class="wxm">${e?esc(mus(e[2])):''}${eq?' · '+esc(eq):''}</div><button class="wrt ${ron?'on':''}" onclick="wxRest(${i})" aria-label="${t('g_exRest')}">${IC.timer}<span>${t('g_restSets')}</span><b>${rl}</b></button><button class="wrt wnb ${x.note||exNotes()[exId(x.ex)]?'on':''}" onclick="wxNote(${i})" aria-label="${t('xnBtn')}">${IC.note}<span>${t('xnBtn')}</span></button>${wxNotesHtml(i)}
   <div class="wsr wsh" style="--cols:${cols}"><span>${t('g_set')}</span><span>${t('g_prev')}</span>${tm?'':`<span>${plus?'+kg':'kg'}</span>`}<span>${tm?t('secs'):t('reps')}</span>${rp?`<span>${G.rpe.toUpperCase()}</span>`:''}<span></span></div>`;
   const fl=wFlags(i);h+=x.sets.map((s,j)=>wSetHtml(i,j,cols,fl)).join('');
   return h+`<button class="wadd" onclick="wAddSet(${i})">+ ${t('g_addSet')}</button>`}
@@ -2066,7 +2113,7 @@ function wSetHtml(i,j,cols,fl){
   const v=q=>q===''||q==null?'':(typeof q==='number'?nf(r1(q)):esc(String(q)));
   const kgPh=ph&&ph.kg>0?nf(r1(ph.kg)):(plus?'0':'–'),rePh=ph&&ph.reps>0?String(ph.reps):(x.rh?esc(x.rh):'–');
   const rpv=s.rpe===''||s.rpe==null?'':nf(G.rpe==='rir'?r1(10-s.rpe):r1(s.rpe));
-  return `<div class="wsr ws ty-${s.ty} ${s.done?'done':''} ${pr.length?'pr':''}" style="--cols:${cols}">
+  return `<div class="wsr ws ty-${s.ty} ${s.done?'done':''} ${pr.length?'pr':''}" style="--cols:${cols}" data-i="${i}" data-j="${j}" data-del="${t('del')}">
   <button class="wb ty-${s.ty}" onclick="wSetMenu(${i},${j})" aria-label="${t('g_setMenu')} ${j+1}">${lab}</button>
   <button class="wp" ${pv?'':'disabled'} onclick="wFillPrev(${i},${j})" aria-label="${t('g_fillPrev')}">${pvt}</button>
   ${tm?'':`<input class="wi" id="wk_${i}_${j}" inputmode="decimal" enterkeyhint="next" aria-label="kg" placeholder="${kgPh}" value="${v(s.kg)}" oninput="wIn(${i},${j},'kg',this.value)">`}
@@ -2113,6 +2160,7 @@ function wxMenu(i){
    it('chart',t('g_exInfo'),`gvGo('exd',${gkI(exId(x.ex))})`)+
    it('swap',t('g_replEx'),`pkOpen('rep',${i})`)+
    (ssi?it('link',t('g_ssOff'),`wSsOff(${i})`):(i<n-1?it('link',t('g_ssNext'),`wSsNext(${i})`,'',t('g_ssNextD')):''))+
+   it('note',t('xnBtn'),`wxNote(${i})`,'',exNotes()[exId(x.ex)]?t('xnPin'):'')+
    it('timer',t('g_exRest'),`wxRest(${i})`,'',x.rest===undefined?t('g_default'):x.rest>0?hms(x.rest):t('g_off'))+
    (i>0?it('up',t('g_moveUp'),`wMove(${i},-1)`):'')+(i<n-1?it('down',t('g_moveDown'),`wMove(${i},1)`):'')+
    it('trash',t('g_rmEx'),`wRmEx(${i})`,'bad'))}
@@ -2162,7 +2210,7 @@ function wFinish(){
   if(a.repl){S.sets=S.sets.filter(s=>!sameId(s.wid||('d'+s.date),a.repl));S.wk=S.wk.filter(w=>!sameId(w.id,a.repl))}
   S.sets.push(...out);
   const work=out.filter(s=>s.ty!=='w');
-  S.wk.push({id:a.id,date:a.date,name:a.name||wDefName(),t0:a.t0,dur,note:a.note||'',tpl:a.tpl||'',n:work.length,vol:Math.round(work.reduce((q,s)=>q+gVol(s),0)),nEx:new Set(out.map(s=>exId(s.ex))).size,prs});
+  S.wk.push({id:a.id,date:a.date,name:a.name||wDefName(),t0:a.t0,dur,note:a.note||'',tpl:a.tpl||'',n:work.length,vol:Math.round(work.reduce((q,s)=>q+gVol(s),0)),nEx:new Set(out.map(s=>exId(s.ex))).size,prs,xn:wXn(a)});
   S.plans.forEach(p=>{if(p.kind==='gym'&&p.date===a.date)p.done=true});
   S.act=null;wBase={};wPvC={};wlOff();D=a.date;gv='sum';gArg=a.id;gFresh=true;gStack=[];save();shClose();rtUi();render();window.scrollTo(0,0)}
 /* ---- exercise picker ---- */
@@ -2222,7 +2270,7 @@ const tplName=T=>T.name||t('g_tplNew');
 const emptyCard=k=>`<div class="card"><div class="empty">${t(k)}</div></div>`;
 function gWk(){
   const m=new Map();
-  S.wk.forEach(w=>m.set(w.id,{id:w.id,date:w.date,name:w.name||'',t0:w.t0||0,dur:w.dur||0,note:w.note||'',tpl:w.tpl||'',prs:w.prs||[],sets:[]}));
+  S.wk.forEach(w=>m.set(w.id,{id:w.id,date:w.date,name:w.name||'',t0:w.t0||0,dur:w.dur||0,note:w.note||'',tpl:w.tpl||'',prs:w.prs||[],xn:w.xn||null,sets:[]}));
   S.sets.forEach(s=>{const id=s.wid||('d'+s.date);let w=m.get(id);if(!w){w={id,date:s.date,name:'',t0:0,dur:0,note:'',tpl:'',prs:[],sets:[]};m.set(id,w)}w.sets.push(s)});
   const L=[...m.values()].filter(w=>w.sets.length);
   L.forEach(w=>{const k=w.sets.filter(s=>s.ty!=='w');w.n=k.length;w.vol=Math.round(k.reduce((a,s)=>a+gVol(s),0));w.nEx=new Set(w.sets.map(s=>exId(s.ex))).size});
@@ -2302,10 +2350,10 @@ function gExd(){
   const rec=kind==='w'?gRecs(k):[],rr=[];for(let r=1;r<=12;r++)if(rec[r])rr.push([r,rec[r]]);
   const hist=L.slice().reverse().slice(0,gLim).map(q=>{
     const W=gIdx().W[q.wid],f=gFlags(gBaseFor(k,q.o,q.wid),q.sets);
-    return `<button class="hs" onclick="gvGo('sum','${q.wid}')"><span class="hsd"><b>${gD(q.date,{day:'numeric',month:'numeric',year:'numeric'})}</b><small>${esc((W&&W.name)||'')}</small></span><span class="hss">${q.sets.map((s,i)=>`<span class="${s.ty==='w'?'wu':''}">${fmtSet(s,s.time)}${s.ty==='d'?' D':s.ty==='f'?' F':''}${f[i].length?IC.trophy:''}</span>`).join('')}</span>${IC.chv}</button>`}).join('');
+    return `<button class="hs" onclick="gvGo('sum','${q.wid}')"><span class="hsd"><b>${gD(q.date,{day:'numeric',month:'numeric',year:'numeric'})}</b><small>${esc((W&&W.name)||'')}</small>${W&&W.xn&&W.xn[k]?`<small class="hsn">${IC.note}${esc(W.xn[k])}</small>`:''}</span><span class="hss">${q.sets.map((s,i)=>`<span class="${s.ty==='w'?'wu':''}">${fmtSet(s,s.time)}${s.ty==='d'?' D':s.ty==='f'?' F':''}${f[i].length?IC.trophy:''}</span>`).join('')}</span>${IC.chv}</button>`}).join('');
   const tbl=pts.slice(-60).reverse().map(p=>`<tr><td>${gD(p.d,{day:'numeric',month:'numeric',year:'2-digit'})}</td><td>${nf(r1(p.y))}${U?' '+U:''}</td><td>${esc(p.tip)}</td></tr>`).join('');
   return `<div class="card"><div class="exh"><b style="font-size:18px">${esc(exLbl(k))}</b><small>${e?esc(mus(e[2]))+(e[3].length?' · '+esc(mus(e[3]))+'':''):''}${exEq(k)?' · '+esc(exEq(k)):''}</small></div><div class="stat" style="grid-template-columns:repeat(3,1fr);gap:10px 8px;margin-top:10px">${tiles}</div></div>
-  ${S.act?`<button class="btn ghost" onclick="gAddToAct(${gkI(k)})">+ ${t('g_addToW')}</button>`:''}
+  ${exPinHtml(k)}${S.act?`<button class="btn ghost" onclick="gAddToAct(${gkI(k)})">+ ${t('g_addToW')}</button>`:''}
   <h2>${t('g_progress')}</h2><div class="card gcc"><div class="chips" style="margin:0 0 8px">${chM}</div><div class="gct"><b>${ML[gMet]}${U?' ('+U+')':''}</b><span>${RN[gRng]}</span></div>${gcHtml(pts,{u:U})}<div class="chips" style="margin:10px 0 0">${chR}</div>${pts.length?`<details class="gtbl"><summary>${t('g_asTable')}</summary><div style="overflow-x:auto"><table><tbody>${tbl}</tbody></table></div></details>`:''}</div>
   ${kind==='w'?`<h2>${t('g_1rmCalc')}</h2><div class="card">${rmHtml(B.eS?B.eS.kg:0,B.eS?B.eS.reps:0)}</div>`:''}
   ${rr.length?`<h2>${t('g_repRec')}</h2><div class="card"><div class="rrg">${rr.map(([r,x])=>`<div><span>${r} ${t('g_rm')}</span><b>${nf(r1(x.kg))} kg</b><span>${gD(x.date,{day:'numeric',month:'numeric',year:'2-digit'})}</span></div>`).join('')}</div></div>`:''}
@@ -2417,7 +2465,7 @@ function gSum(){
   const pg=[];prs.forEach(p=>{let g=pg.find(q=>q.k===p.k);if(!g){g={k:p.k,L:[]};pg.push(g)}g.L.push(p)});
   const prc=prs.length?`<div class="card prc"><div class="prh">${IC.trophy}<b>${prs.length===1?t('g_nPr1'):t('g_nPr').replace('{n}',prs.length)}</b></div>${pg.map(g=>`<div class="prg"><button class="prx" onclick="gvGo('exd',${gkI(g.k)})"><b>${esc(exLbl(g.k))}</b>${IC.chv}</button>${g.L.map(p=>`<div class="prl"><span>${prLbl(p.ty)}${p.prev?`<small> · ${t('g_before')} ${prVal(p.ty,p.prev)}</small>`:''}</span><b>${prVal(p.ty,p.val)}</b></div>`).join('')}</div>`).join('')}</div>`:'';
   const exc=groups.map(g=>{const base=pos[g.k]||0;pos[g.k]=base+g.sets.length;let n=0;
-    return `<div class="card sx"><div class="wxh"><button class="wxn" onclick="gvGo('exd',${gkI(g.k)})">${esc(exLbl(g.k))}</button>${g.ss?`<span class="ssl">${IC.link}</span>`:''}</div>${g.sets.map((s,i)=>{if(s.ty!=='w')n++;const lab=s.ty==='w'?'W':s.ty==='d'?'D':s.ty==='f'?'F':String(n),f=fl[g.k][base+i];
+    return `<div class="card sx"><div class="wxh"><button class="wxn" onclick="gvGo('exd',${gkI(g.k)})">${esc(exLbl(g.k))}</button>${g.ss?`<span class="ssl">${IC.link}</span>`:''}</div>${wxSesNote(W,g.k)}${g.sets.map((s,i)=>{if(s.ty!=='w')n++;const lab=s.ty==='w'?'W':s.ty==='d'?'D':s.ty==='f'?'F':String(n),f=fl[g.k][base+i];
       return `<div class="sr ${f.length?'pr':''}"><span class="wb ty-${s.ty||'n'}">${lab}</span><span class="srv">${fmtSet(s,s.time)}</span><span class="srm">${rpTxt(s.rpe)}</span>${f.length?`<span class="prb">${IC.trophy}</span>`:''}</div>`}).join('')}</div>`}).join('');
   const head=gFresh?`<div class="dnb"><span class="dck">${IC.check}</span><b>${t('g_wDone')}</b></div>`:'';
   return `${head}<div class="card"><div class="exh"><b style="font-size:18px">${esc(W.name||t('g_workout'))}</b><small>${dstr(W.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</small></div><div class="stat" style="grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px">${tile(W.dur?Math.max(1,Math.round(W.dur/60))+' <small>min</small>':'–',t('g_dur'))}${tile(Math.round(W.vol).toLocaleString(lang?'en-GB':'cs-CZ'),'kg')}${tile(W.n,t('setsN'))}${tile(W.nEx,t('exN'))}</div>${rsAvg(W)}${W.note?`<div class="note" style="margin-top:12px">${esc(W.note)}</div>`:''}</div>
@@ -3141,11 +3189,11 @@ function cvGo(v,a){cStack.push({v:cv,a:cArg});cv=v;cArg=a==null?null:a;cFresh=fa
 function cvBack(){const p=cStack.pop();if(p){cv=p.v;cArg=p.a}else{cv='main';cArg=null}cFresh=false;shClose();render();window.scrollTo(0,0)}
 function cvHome(){cStack=[];cv='main';cArg=null;cFresh=false;shClose();render();window.scrollTo(0,0)}
 function cvRep(v,a,fresh){cv=v;cArg=a==null?null:a;cFresh=!!fresh;shClose();render();window.scrollTo(0,0)}
-function vRun(){return({main:cMain,log:cLog,list:cList,det:cDet,zones:cZon,fit:cFit,load:cLoadV,rec:cRec,race:cRace,imp:cImpV}[cv]||cMain)()}
+function vRun(){return({main:cMain,log:cLog,list:cList,det:cDet,zones:cZon,fit:cFit,load:cLoadV,rec:cRec,race:cRace,imp:cImpV,rl:rlList,rle:rlEditV}[cv]||cMain)()}
 function cHead(lgb,av,dbar){
   const bk=fn=>`<button class="ib" onclick="${fn}" aria-label="${t('c_back')}">${IC.back}</button>`;
   if(cv==='main')return `<div class="hd-row">${bk("go('home')")}<div class="hd-l"><div class="ht"><i></i>${t('cardio')}</div></div>${lgb}${av}</div>${dbar}`;
-  const T={log:cd&&cd.id?t('c_hEdit'):t('c_hLog'),list:t('hist'),det:t('c_activity'),zones:t('c_zones'),fit:t('c_fit'),load:t('c_load'),rec:t('c_records'),race:t('c_hRace'),imp:t('c_import')}[cv]||t('cardio');
+  const T={log:cd&&cd.id?t('c_hEdit'):t('c_hLog'),list:t('hist'),det:t('c_activity'),zones:t('c_zones'),fit:t('c_fit'),load:t('c_load'),rec:t('c_records'),race:t('c_hRace'),imp:t('c_import'),rl:t('rlT'),rle:t(RLD&&RLD.id?'rlEdT':'rlNewT')}[cv]||t('cardio');
   return `<div class="hd-row">${bk('cvBack()')}<div class="hd-l"><div class="ht"><i></i><span class="ell">${esc(T)}</span></div></div>${lgb}</div>`}
 /* ---- activity row ---- */
 function cLine(r){const d=dTxt(r);return spN(spOf(r))+' '+(d||hm(secs(r)))}
@@ -3205,7 +3253,7 @@ function cYearHtml(){
 function ygSave(){const v=num('yg_v');csSet('yg',v>0?v:0);render()}
 function cMain(){
   const ix=cIdx(),day=cRange(D,D),rec=ix.list.slice(-5).reverse();
-  return `${cardioHero()}
+  return `${cardioHero()}${rlCard()}
   <h2>${dstr(D,{weekday:'long',day:'numeric',month:'long'})}</h2>${day.length?`<div class="card wl">${day.map(cRow).join('')}</div>`:emptyCard('c_noDay')}
   <h2>${t('c_state')}</h2>${cStatHtml()}${cTiles()}
   <h2>${t('c_chartT')}</h2><div class="card" id="ch">${cChartHtml()}</div>${cWeekHtml()}${goalHtml()}${cYearHtml()}
@@ -3781,6 +3829,33 @@ function nuRng(dt,i){
     if(i.race||i.eve)return i.rd>=21?[8,10]:[6,8];
     const h=i.ch+.5*i.gh;return h<1.5?[6,8]:h<3?[7,10]:[8,12]}
   return dt==='train'?[4,6]:[3,4.5]}
+/* ---- daily energy: BMR × everyday movement + logged training + TEF (v15) ---- */
+const LIFE=[1.2,1.3,1.45,1.6];
+const GADJ={cut:-.15,bulk:.1,maint:0,recomp:0,perf:0};
+function nuBmr(c){const ib=[...S.ib].filter(x=>x.bmr>0).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  if(ib&&ib.date>=dAdd(todayS(),-365))return{v:ib.bmr,src:'ib',d:ib.date};return{v:c.bmr,src:'mf'}}
+function gymKcal(w){const kg=(S.prof&&S.prof.w)||75,h=Math.min(2.5,(w.dur>0?w.dur:2700)/3600);return Math.round(3.5*kg*h)}
+function planKcal(q){const kg=(S.prof&&S.prof.w)||75,h=(q.min||(q.kind==='gym'?45:0))/60;if(q.kind==='gym')return Math.round(3.5*kg*Math.min(2.5,h));const m=(spI(LEGSP[q.kind]||q.kind).m||6);return Math.round(Math.max(0,m-1)*kg*h)}
+function nuEnergy(ds){const c=calc();if(!c)return null;const p=S.prof,li=p.life==null?1:p.life,f=LIFE[li]||1.3,B=nuBmr(c);
+  const acts=S.cardio.filter(r=>r.date===ds).map(r=>({n:spN(spOf(r)),k:Math.round(kcalOf(r)||0),ty:'c'}));
+  S.wk.filter(w=>w.date===ds).forEach(w=>acts.push({n:w.name||t('gym'),k:gymKcal(w),ty:'g'}));
+  const eat=acts.reduce((a,x)=>a+x.k,0),base=B.v*f,tdee=(base+eat)/.9,tef=tdee*.1,adj=GADJ[p.goal||'maint']||0;
+  let K=tdee*(1+adj);if(adj<0)K=Math.max(K,B.v*1.1);K=Math.round(K/10)*10;
+  const P=S.plans.filter(q=>q.date===ds&&!q.done&&(q.kind==='gym'?!S.wk.some(w=>w.date===ds):!S.cardio.some(r=>r.date===ds)));
+  const planK=ds>=todayS()?P.reduce((a,q)=>a+planKcal(q),0):0;
+  return{bmr:B.v,bsrc:B.src,f,li,neat:base-B.v,base,acts,eat,tef,tdee,adj,K,planK}}
+function enLine(ds){const T=targets(ds);if(!T.A||T.ov)return '';const E=T.A.E;if(!E)return '';
+  const pts=[`${t('enBaseS')} ${fkcal(E.base)}`].concat(E.eat>0?[`${t('enActS')} ${fkcal(E.eat)}`]:[]).concat([`TEF ${fkcal(E.tef)}`]);
+  return `<div class="enl" role="button" tabindex="0" onclick="tgOpen()">${pts.join(' + ')}${E.adj?` ${E.adj<0?'−':'+'} ${Math.round(Math.abs(E.adj)*100)} %`:''}${T.A.bump>0?` + ${fkcal(T.A.bump)} (${t('enCarb')})`:''}${E.planK>0?`<em>${t('enPlan').replace('{k}',fkcal(E.planK))}</em>`:''}</div>`}
+function enHtml(ds){const T=targets(ds);if(!T.A||!T.A.E)return '';const E=T.A.E,r=(l,v,s)=>`<div class="enr"><span>${l}${s?`<small>${s}</small>`:''}</span><b>${v}</b></div>`;
+  return `<div class="enc"><div class="note" style="margin:0 0 6px"><b>${t('enT')}</b></div>
+  ${r(t('enBmr'),fkcal(E.bmr)+' kcal',E.bsrc==='ib'?t('enIb'):'Mifflin-St Jeor')}
+  ${r(t('enLife'),'+ '+fkcal(E.neat)+' kcal','× '+nf(E.f)+' · '+t('life'+E.li))}
+  ${E.acts.length?E.acts.map(a=>r(esc(a.n),'+ '+fkcal(a.k)+' kcal',a.ty==='g'?t('enGymS'):t('enCardS'))).join(''):r(t('enNoAct'),'+ 0 kcal',E.planK>0?t('enPlan').replace('{k}',fkcal(E.planK)):'')}
+  ${r('TEF','+ '+fkcal(E.tef)+' kcal',t('enTef'))}
+  ${E.adj?r(t('goal')+' · '+t(S.prof.goal),(E.adj<0?'− ':'+ ')+Math.round(Math.abs(E.adj)*100)+' %',''):''}
+  ${T.A.bump>0?r(t('enCarb'),'+ '+fkcal(T.A.bump)+' kcal',''):''}
+  <div class="enr tot"><span>${t('enTot')}</span><b>${fkcal(T.A.kcal)} kcal</b></div></div>`}
 /* ---- automatic targets (user's formulas) ----
    protein_g = weight_kg * protein_factor
    fat_g     = calories * fat_percentage / 100 / 9
@@ -3788,13 +3863,13 @@ function nuRng(dt,i){
 function nuAuto(ds){
   const c=calc();if(!c||c.a<18)return null;
   const p=S.prof,n=nuS(),g=p.goal||'maint',dt=dayType(ds),i=dayInfo(ds);
-  let K=Math.round(plan_(c).kcal*NU_KF[dt]/10)*10;if(g==='cut')K=Math.max(K,Math.round(c.bmr/10)*10);
+  const E=nuEnergy(ds);let K=E.K;
   const W=nuProt(c),pf=n.pf>0?n.pf:(PF0[g]||1.6),fp=n.fp>0?n.fp:(FP0[g]||27);
   const P=W.cw*pf;let F=K*fp/100/9,C=(K-P*4-F*9)/4;
   const rng=nuRng(dt,i),guard=dt==='endu'||nuAth(),lo=rng[0]*W.cw;let bump=0;
   if(guard&&C<lo){const K2=Math.ceil((4*lo+4*P)/(1-fp/100)/10)*10;bump=K2-K;K=K2;F=K*fp/100/9;C=(K-P*4-F*9)/4}
   const low=C<0;C=Math.max(0,C);
-  return{kcal:K,p:Math.round(P),c:Math.round(C),f:Math.round(F),fib:Math.max(25,Math.round(K/1000*14)),dt,rng,W,pf,fp,bump,low,guard,gkg:C/W.cw}}
+  return{kcal:K,p:Math.round(P),c:Math.round(C),f:Math.round(F),fib:Math.max(25,Math.round(K/1000*14)),dt,rng,W,pf,fp,bump,low,guard,gkg:C/W.cw,E}}
 function targets(ds){
   ds=ds||D;const n=nuS(),dt=dayType(ds),c=calc(),A=c&&c.a>=18&&S.gAuto!==false?nuAuto(ds):null,ov=n.ov[dt]||n.ov.all||null;
   const base=A?{kcal:A.kcal,p:A.p,c:A.c,f:A.f,fib:A.fib}:{kcal:S.goals.kcal,p:S.goals.p,c:S.goals.c,f:S.goals.f,fib:S.goals.fib||30};
@@ -4008,9 +4083,9 @@ function foodHero(T,F){
   const nt=nuNotes(T).map(x=>`<div class="note">${x}</div>`).join('');
   return `<div class="card hero">
   <div class="hero-hd"><span class="hero-k">${D===today?t('today'):dstr(D,{weekday:'long',day:'numeric',month:'numeric'})}</span><button class="pill" onclick="tgOpen()" aria-label="${t('dtT')}">${dtLab(T.dt)}${T.dtAuto?'':' ✎'}</button></div>
-  <div class="arcw" role="img" aria-label="kcal: ${Math.round(F.kcal)} / ${T.kcal}">${arcSvg(T.kcal>0?F.kcal/T.kcal:0,{col:over?'var(--bad)':'var(--mac2)'})}<div class="arcc"><b>${fkcal(F.kcal)}</b><span>kcal</span><em class="${over?'bad':''}">${t('goalW')} ${fkcal(T.kcal)} kcal</em></div></div>
-  <div class="m3">${macTile(t('prot'),'var(--rp)',F.p,T.p,'g')}${macTile(t('carb'),'var(--rc)',F.c,T.c,'g')}${macTile(t('fat'),'var(--rf)',F.f,T.f,'g')}</div>
-  ${gkr}${low?`<div class="note" style="color:var(--bad)">${t('tgCarbLow')}</div>`:''}
+  <div class="arcw mtb" role="button" tabindex="0" onclick="mbOpen('kcal')" aria-label="kcal: ${Math.round(F.kcal)} / ${T.kcal}">${arcSvg(T.kcal>0?F.kcal/T.kcal:0,{col:over?'var(--bad)':'var(--mac2)'})}<div class="arcc"><b>${fkcal(F.kcal)}</b><span>kcal</span><em class="${over?'bad':''}">${t('goalW')} ${fkcal(T.kcal)} kcal</em></div></div>
+  <div class="m3">${macTile(t('prot'),'var(--rp)',F.p,T.p,'g','p')}${macTile(t('carb'),'var(--rc)',F.c,T.c,'g','c')}${macTile(t('fat'),'var(--rf)',F.f,T.f,'g','f')}</div>
+  ${gkr}${enLine(D)}${low?`<div class="note" style="color:var(--bad)">${t('tgCarbLow')}</div>`:''}
   <div class="hero-ft"><span class="note" style="margin:0;${over?'color:var(--bad)':''}">${over?t('fOver'):t('fLeft')}: <b>${fkcal(Math.abs(left))} kcal</b></span><button class="go" onclick="tgOpen()">${t('tgEdit')}${IC.arrow}</button></div>${nt}</div>`}
 /* ---- meal cards ---- */
 function entryRow(x){
@@ -4040,7 +4115,7 @@ function wtCustom(){const ml=num('wcm'),na=num('wcn'),k=num('wck'),mg=num('wcg')
 function microCard(L){
   const M=mcSum(L,D),Tg=mcTargets(D);
   const cell=k=>{const v=M.v[k],tg=Tg[k],p=tg>0?v/tg:0,lim=k==='na',bad=lim&&p>1;
-    return `<div class="mcl"><div class="mcl-h"><span>${t('mc_'+k)}</span><b class="${bad?'bad':''}">${mcFmt(k,v)}</b></div><span class="mbr" role="img" aria-label="${t('mc_'+k)} ${Math.round(p*100)} %"><i style="width:${Math.min(100,p*100)}%;background:${bad?'var(--bad)':'var(--mc)'}"></i></span><small>${lim?'≤ ':''}${mcFmt(k,tg)} · ${Math.round(p*100)} %</small></div>`};
+    return `<div class="mcl mtb" role="button" tabindex="0" onclick="mbOpen('mc:${k}')"><div class="mcl-h"><span>${t('mc_'+k)}</span><b class="${bad?'bad':''}">${mcFmt(k,v)}</b></div><span class="mbr" role="img" aria-label="${t('mc_'+k)} ${Math.round(p*100)} %"><i style="width:${Math.min(100,p*100)}%;background:${bad?'var(--bad)':'var(--mc)'}"></i></span><small>${lim?'≤ ':''}${mcFmt(k,tg)} · ${Math.round(p*100)} %</small></div>`};
   const cov=M.N&&M.n<M.N?`<div class="note">${t('mcCov').replace('{n}',M.n).replace('{N}',M.N)}</div>`:'';
   return `<div class="card"><div class="mc-hd"><span class="mc-ic mic2">${IC.leaf}</span><div class="mc-t"><b>${t('mcT')}</b><small>${t('mcSub')}</small></div></div>
   <div class="mgrid">${MC_SHOW.map(cell).join('')}</div>${M.N?'':`<div class="note">${t('mcNone')}</div>`}${cov}<div class="note">${t('mcNote')}</div></div>`}
@@ -4192,7 +4267,7 @@ function tgOpen(){
   <div class="chips">${seg.map(([k,l])=>`<button class="chip" aria-pressed="${cur===k}" onclick="setDayType('${k}')">${l}</button>`).join('')}</div>
   <div class="note" style="margin:-4px 0 14px">${t('dtAuto')}: <b>${dtLab(dayTypeAuto(D))}</b> · ${dtWhy(D)}. ${t('dtNote')}</div>
   <div class="tile" style="margin-bottom:14px"><div class="sgrid"><div><b>${fkcal(T.kcal)}</b><span>kcal</span></div><div><b>${T.p}<small> g</small></b><span>${t('prot')} · ${nf(r1(T.pkg))} g/kg</span></div><div><b>${T.c}<small> g</small></b><span>${t('carb')} · ${nf(r1(T.gkg))} g/kg</span></div></div>
-  <div class="note">${T.fib?t('fib')+' '+T.fib+' g · ':''}${t('fat')} ${T.f} g · ${t('tgRec')} ${T.rng[0]}–${T.rng[1]} g/kg ${t('carb').toLowerCase()}</div>${wnote?`<div class="note">${wnote}</div>`:''}
+  <div class="note">${T.fib?t('fib')+' '+T.fib+' g · ':''}${t('fat')} ${T.f} g · ${t('tgRec')} ${T.rng[0]}–${T.rng[1]} g/kg ${t('carb').toLowerCase()}</div>${wnote?`<div class="note">${wnote}</div>`:''}${A?enHtml(D):''}
   <div class="note" style="margin-top:6px;font-size:11.5px">${t('tgFormula')}</div></div>
   <div class="note" style="margin:0 0 8px"><b>${t('tgMan')}</b></div>
   <div class="f"><div class="w4"><label for="ovs">${t('tgScope')}</label><select id="ovs"><option value="dt" ${sc==='dt'?'selected':''}>${t('tgScopeDt').replace('{d}',dtLab(T.dt))}</option><option value="all" ${sc==='all'?'selected':''}>${t('tgScopeAll')}</option></select></div>
@@ -4214,8 +4289,8 @@ function fpOpen(mode,meal,tab,date){
   shShow(fpTitle(),fpHtml(),'fpp')}
 function fpRender(){
   const c=document.getElementById('shc');
-  if(!fpk.open||!c||!document.querySelector('.shp.fpp')){if(fpk.open)shShow(fpTitle(),fpHtml(),'fpp');return}
-  c.innerHTML=fpHtml()}
+  if(!fpk.open||!c||!document.querySelector('.shp.fpp')){if(fpk.open){shShow(fpTitle(),fpHtml(),'fpp');if(fpk.sel)fpPrev()}return}
+  c.innerHTML=fpHtml();if(fpk.sel)fpPrev()}
 function fpRefresh(){if(fpk.open&&!fpk.sel&&document.getElementById('fpb'))fpBodyRefresh()}
 function fpBodyRefresh(){const b=document.getElementById('fpb');if(b&&!fpk.sel)b.innerHTML=fpBody()}
 function fpTabs(){
@@ -4481,7 +4556,7 @@ function qaGo(k){
 /* ---- home ---- */
 function weekDays(){const[A]=weekRange();return Array.from({length:7},(_,i)=>dAdd(A,i))}
 function mini7(vals,todayI){const mx=Math.max(...vals,0);return `<span class="tbars" aria-hidden="true">${vals.map((v,i)=>`<i class="${i===todayI?'t':''} ${v>0?'':'z'}" style="${v>0?'height:'+Math.max(14,Math.round(v/mx*100))+'%':''}"></i>`).join('')}</span>`}
-function macTile(lab,col,v,g,u){const p=g>0?Math.min(100,v/g*100):0;return `<div class="mt3" role="img" aria-label="${lab}: ${nf(r1(v))} / ${g} ${u}"><span class="mk"><i style="background:${col}"></i>${lab}</span><b>${nf(Math.round(v))}<small> / ${g} ${u}</small></b><span class="mbr"><i style="width:${p}%;background:${col}"></i></span></div>`}
+function macTile(lab,col,v,g,u,k){const p=g>0?Math.min(100,v/g*100):0;return `<div class="mt3${k?' mtb':''}" ${k?`role="button" tabindex="0" onclick="mbOpen('${k}')"`:'role="img"'} aria-label="${lab}: ${nf(r1(v))} / ${g} ${u}"><span class="mk"><i style="background:${col}"></i>${lab}</span><b>${nf(Math.round(v))}<small> / ${g} ${u}</small></b><span class="mbr"><i style="width:${p}%;background:${col}"></i></span></div>`}
 function dtLab(k){return t('dt_'+k)}
 function vHome(){
   const T=targets(D),F=foodSum(S.food.filter(x=>x.date===D)),left=Math.round(T.kcal-F.kcal),over=T.kcal>0&&F.kcal>T.kcal*1.05,today=iso(new Date());
@@ -4490,8 +4565,8 @@ function vHome(){
   const W=S.wk.filter(w=>w.date>=days[0]&&w.date<=days[6]),gvol=W.reduce((a,w)=>a+(w.vol||0),0),gb=days.map(d=>W.filter(w=>w.date===d).reduce((a,w)=>a+(w.vol>0?w.vol:1),0));
   const wa=S.act,lastW=[...S.wk].sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id)))[0];
   const hero=`<div class="card hero"><div class="hero-hd"><span style="display:flex;align-items:center;min-width:0"><span class="hero-k">${D===today?t('today'):dstr(D,{weekday:'long',day:'numeric',month:'numeric'})}</span>${D!==today?`<button class="hero-today" onclick="D=iso(new Date());render()">${t('today')}</button>`:''}</span><button class="pill" onclick="go('food')" aria-label="${t('dtT')}">${dtLab(T.dt)}</button></div>
-  <div class="arcw" role="img" aria-label="kcal: ${Math.round(F.kcal)} / ${T.kcal}">${arcSvg(T.kcal>0?F.kcal/T.kcal:0,{col:over?'var(--bad)':'var(--mac2)'})}<div class="arcc"><b>${fkcal(F.kcal)}</b><span>kcal</span><em class="${over?'bad':''}">${t('goalW')} ${fkcal(T.kcal)} kcal</em></div></div>
-  <div class="m3">${macTile(t('prot'),'var(--rp)',F.p,T.p,'g')}${macTile(t('carb'),'var(--rc)',F.c,T.c,'g')}${macTile(t('fat'),'var(--rf)',F.f,T.f,'g')}</div>
+  <div class="arcw mtb" role="button" tabindex="0" onclick="mbOpen('kcal')" aria-label="kcal: ${Math.round(F.kcal)} / ${T.kcal}">${arcSvg(T.kcal>0?F.kcal/T.kcal:0,{col:over?'var(--bad)':'var(--mac2)'})}<div class="arcc"><b>${fkcal(F.kcal)}</b><span>kcal</span><em class="${over?'bad':''}">${t('goalW')} ${fkcal(T.kcal)} kcal</em></div></div>
+  <div class="m3">${macTile(t('prot'),'var(--rp)',F.p,T.p,'g','p')}${macTile(t('carb'),'var(--rc)',F.c,T.c,'g','c')}${macTile(t('fat'),'var(--rf)',F.f,T.f,'g','f')}</div>
   <div class="hero-ft"><span class="note" style="margin:0;${over?'color:var(--bad)':''}">${over?t('fOver'):t('fLeft')}: <b>${fkcal(Math.abs(left))} kcal</b></span><button class="go" onclick="go('food')">${t('openDiary')}${IC.arrow}</button></div></div>`;
   const cTile=`<button class="tl run" onclick="go('run')"><span class="tk">${IC.pulse}${t('cardio')}</span><span class="tn">${nf(r1(wkm))}<small>km</small></span><span class="ts2">${t('thisWk')} · ${hm(wsec)}${cVoSub()}</span>${mini7(cb,ti)}</button>`;
   const gTile=wa?`<button class="tl gym" onclick="go('gym')"><span class="tk">${IC.dumb}${t('gym')}</span><span class="tn">${wStats(wa).done}<small>${t('setsN')}</small></span><span class="ts2">${esc(wa.name||wDefName())}</span><span class="live"><i></i>${wa.edit?t('g_editing'):t('g_running')+' · '+hms((Date.now()-wa.t0)/1000)}</span></button>`
@@ -5384,6 +5459,208 @@ Object.assign(I,{stH:['Import','Import'],stHead:['Import ze Strongu','Import fro
     homeDay(dx<0?1:-1)},{passive:true});
 })();
 function homeDay(n){shift(n);const v=document.getElementById('v');if(!v)return;v.classList.remove('swl','swr');void v.offsetWidth;v.classList.add(n>0?'swl':'swr');setTimeout(()=>v.classList.remove('swl','swr'),260)}
+/* ===== v15 inputs: caret to the end on tap, h/min/s fields jump with Enter / Backspace / 2 digits ===== */
+(function(){
+  const TXT=/^(text|search|tel|url|password|email|)$/i;
+  const ok=el=>!!el&&((el.tagName==='INPUT'&&TXT.test(el.getAttribute('type')||''))||el.tagName==='TEXTAREA');
+  const toEnd=el=>{try{if(el.selectionStart!==el.selectionEnd)return;const n=el.value.length;el.setSelectionRange(n,n)}catch(e){}}; // keep deliberate selections (double-tap, select all)
+  let pend=null,pt=0;
+  document.addEventListener('focusin',e=>{const el=e.target;if(!ok(el))return;pend=el;pt=Date.now();setTimeout(()=>{if(document.activeElement===el)toEnd(el)},0);
+    const s=seg(el);if(s)el.setAttribute('enterkeyhint',s.i<s.L.length-1?'next':'done')});
+  // iOS / Android place the caret at the tapped spot after focusing – move it to the end once
+  ['mouseup','touchend','click'].forEach(k=>document.addEventListener(k,e=>{const el=e.target;if(el===pend&&Date.now()-pt<700){setTimeout(()=>toEnd(el),0);if(k==='click')pend=null}},true));
+  function seg(el){const g=el&&el.closest&&el.closest('.c3,.tseg');if(!g||el.tagName!=='INPUT')return null;const L=[...g.querySelectorAll('input')];const i=L.indexOf(el);return i<0?null:{L,i}}
+  const go=inp=>{if(!inp)return;inp.focus();setTimeout(()=>toEnd(inp),0)};
+  document.addEventListener('keydown',e=>{const el=e.target,s=seg(el);if(!s)return;
+    if(e.key==='Enter'){e.preventDefault();if(s.i<s.L.length-1)go(s.L[s.i+1]);else el.blur();return}
+    if(e.key==='Backspace'&&el.value===''&&s.i>0){e.preventDefault();go(s.L[s.i-1])}});
+  document.addEventListener('input',e=>{const el=e.target,s=seg(el);if(!s||s.i>=s.L.length-1)return;
+    const d=el.value.replace(/\D/g,'');if(d.length>=2&&(!e.inputType||e.inputType.indexOf('insert')===0)&&el.selectionStart===el.value.length)go(s.L[s.i+1])});
+  window.tsegFocusEnd=toEnd;
+})();
+/* ===== v15: what makes up today's macros / micros ===== */
+let MBK='p';
+function mbOpen(k){MBK=k||'p';shShow(t('mbT'),mbHtml(),'mbp')}
+function mbSet(k){MBK=k;const c=document.getElementById('shc');if(c)c.innerHTML=mbHtml()}
+function mbVal(x,k){if(k==='mc:fib')return x.fib||0;if(k.indexOf('mc:')===0){const m=mcOfEntry(x);if(!m)return null;const v=m[MCK.indexOf(k.slice(3))];return v==null?null:v}return x[k]||0}
+function mbFmt(k,v){return k==='kcal'?fkcal(v)+' kcal':k==='mc:fib'?nf(r1(v))+' g':k.indexOf('mc:')===0?mcFmt(k.slice(3),v):nf(r1(v))+' g'}
+function mbHtml(){
+  const k=MBK,L=S.food.filter(x=>x.date===D),T=targets(D);
+  const keys=[['kcal','kcal'],['p',t('prot')],['c',t('carb')],['f',t('fat')],...MC_SHOW.map(m=>['mc:'+m,m==='fib'?t('fibS'):t('mc_'+m)])];
+  const rows=L.map(x=>({x,v:mbVal(x,k)})),nd=rows.filter(r=>r.v==null).length,R=rows.filter(r=>r.v>0).sort((a,b)=>b.v-a.v),tot=R.reduce((a,r)=>a+r.v,0);
+  const goal=k==='kcal'?T.kcal:['p','c','f'].includes(k)?T[k]:0;
+  const ch=`<div class="mbk">${keys.map(([kk,l])=>`<button class="chip" aria-pressed="${kk===k}" onclick="mbSet('${kk}')">${esc(l)}</button>`).join('')}</div>`;
+  const lab=(keys.find(q=>q[0]===k)||['',''])[1];
+  const head=`<div class="mbh"><span>${esc(lab)} · ${t('mbDay')}</span><b>${mbFmt(k,tot)}</b>${goal?`<em>${t('goalW')} ${mbFmt(k,goal)}</em>`:''}</div>`;
+  const list=R.length?R.map(({x,v})=>{const p=tot>0?v/tot*100:0;return `<div class="mbr2"><div class="mbn"><b>${esc(ename(x))}</b><small>${x.g?nf(r1(x.g))+' g · ':''}${t('m_'+x.meal)}</small></div><div class="mbv"><b>${mbFmt(k,v)}</b><small>${Math.round(p)} %</small></div><span class="mbb"><i style="width:${Math.max(2,p)}%"></i></span></div>`}).join('')
+    :`<div class="empty" style="padding:18px 0">${L.length?t('mbNone'):t('mbEmpty')}</div>`;
+  return ch+head+`<div class="mbl">${list}</div>${nd&&k.indexOf('mc:')===0?`<div class="note">${t('mbNd').replace('{n}',nd)}</div>`:''}`}
+Object.assign(I,{mbT:['Z čeho se to skládá','What it is made of'],mbDay:['dnes','today'],mbNone:['Žádné jídlo dne tuhle hodnotu neobsahuje.','No food today contains this.'],mbEmpty:['Dnes zatím nic zapsaného.','Nothing logged yet today.'],
+ mbNd:['{n} položek nemá údaje o mikroživinách.','{n} items have no micronutrient data.'],mbTap:['Klepni pro rozpad','Tap for breakdown']});
+Object.assign(I,{lifeT:['Pohyb mimo trénink','Everyday movement (no training)'],lifeN:['Trénink se k výdeji přičítá zvlášť podle zapsaných aktivit.','Training is added separately from the activities you log.'],
+ life0:['Sedavý den (kancelář, auto)','Sedentary (desk, car)'],life1:['Běžný den, trochu chůze','Normal day, some walking'],life2:['Hodně na nohou (chůze, práce v pohybu)','On your feet a lot'],life3:['Fyzicky náročná práce','Physical job'],
+ enBaseT:['Výdej bez tréninku','Daily burn without training'],enBaseS:['základ','base'],enActS:['aktivity','activities'],enCarb:['sacharidy g/kg','carbs g/kg'],
+ enPlan:['naplánovaný trénink přidá ≈ {k} kcal po zapsání','planned training adds ≈ {k} kcal once logged'],
+ enT:['Jak vzniká kalorický cíl','How your calorie goal is built'],enBmr:['Bazální metabolismus','Basal metabolic rate'],enIb:['z InBody','from InBody'],enLife:['Pohyb mimo trénink','Everyday movement'],
+ enGymS:['posilovna · odhad z délky','gym · estimate from duration'],enCardS:['aktivní kalorie','active calories'],enNoAct:['Dnes zatím žádná aktivita','No training logged yet'],
+ enTef:['trávení jídla ≈ 10 % příjmu','digesting food ≈ 10 % of intake'],enTot:['Cíl na den','Goal for the day']});
+// one-time switch to the activity-based calorie goal (user asked to stop using the fixed, higher goal)
+try{if(!S.mig15){S.mig15=1;if(S.nu&&S.nu.ov&&Object.keys(S.nu.ov).length)S.nu.ov={};S.gAuto=true;save()}}catch(e){}
+/* ===== v15 gym: swipe a set left to delete it, exercise notes (pinned + per workout) ===== */
+IC.pin='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg>';
+IC.note='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5M8 13h8M8 17h5"/></svg>';
+function exNotes(){return S.exNote=S.exNote||{}}
+/* ---- swipe to delete ---- */
+(function(){let el=null,sx=0,sy=0,dx=0,lock=0;
+  document.addEventListener('touchstart',e=>{const r=e.target.closest&&e.target.closest('.ws[data-i]');if(!r||!S.act||!e.touches||e.touches.length!==1){el=null;return}
+    el=r;sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=0;lock=0},{passive:true});
+  document.addEventListener('touchmove',e=>{if(!el)return;const x=e.touches[0].clientX-sx,y=e.touches[0].clientY-sy;
+    if(!lock){if(x<-10&&Math.abs(x)>Math.abs(y)*1.3)lock=1;else if(Math.abs(y)>10||x>10){el.style.transform='';el=null;return}}
+    if(lock===1){e.preventDefault();dx=Math.min(0,x);el.classList.add('swp');el.style.transition='none';el.style.transform=`translateX(${dx}px)`}},{passive:false});
+  const end=()=>{if(!el)return;const r=el;el=null;
+    if(lock===1&&dx<-100){r.style.transition='transform .16s ease-in';r.style.transform='translateX(-120%)';setTimeout(()=>wSwDel(+r.dataset.i,+r.dataset.j),150)}
+    else{r.style.transition='transform .18s ease-out';r.style.transform='';setTimeout(()=>{r.style.transition='';r.classList.remove('swp')},200)}};
+  document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true});
+})();
+let wUnd=null;
+function wSwDel(i,j){const x=S.act&&S.act.exs[i];if(!x||!x.sets[j])return;wUnd={ex:x.id,j,s:x.sets[j]};x.sets.splice(j,1);wPvC={};save();wRenderEx(i);wUpd();
+  toast(t('g_setDeleted'),{act:t('undo'),fn:'wSwUndo()',ms:5000})}
+function wSwUndo(){if(!wUnd||!S.act)return;const i=S.act.exs.findIndex(y=>y.id===wUnd.ex);if(i>=0){const x=S.act.exs[i];x.sets.splice(Math.min(wUnd.j,x.sets.length),0,wUnd.s);wPvC={};save();wRenderEx(i);wUpd()}wUnd=null}
+/* ---- notes ---- */
+function wxNotesHtml(i){const x=S.act.exs[i],pn=exNotes()[exId(x.ex)];
+  return (pn||x.note)?`<div class="wxns">${pn?`<button class="wxnt pin" onclick="wxNote(${i})">${IC.pin}<span>${esc(pn)}</span></button>`:''}${x.note?`<button class="wxnt" onclick="wxNote(${i})">${IC.note}<span>${esc(x.note)}</span></button>`:''}</div>`:''}
+function wxNote(i){const x=S.act&&S.act.exs[i];if(!x)return;const pn=exNotes()[exId(x.ex)]||'';
+  shShow(exLbl(x.ex),`<div class="f"><div class="w4"><label for="xnp">${t('xnPin')}</label><textarea id="xnp" rows="3" placeholder="${esc(t('xnPinP'))}">${esc(pn)}</textarea><div class="note">${t('xnPinN')}</div></div>
+  <div class="w4"><label for="xns">${t('xnSes')}</label><textarea id="xns" rows="3" placeholder="${esc(t('xnSesP'))}">${esc(x.note||'')}</textarea><div class="note">${t('xnSesN')}</div></div>
+  <div class="w4"><button class="btn" onclick="wxNoteSave(${i})">${t('g_save')}</button></div></div>`)}
+function wxNoteSave(i){const x=S.act&&S.act.exs[i];if(!x)return;const k=exId(x.ex),n=exNotes(),p=val('xnp'),s=val('xns');if(p)n[k]=p;else delete n[k];x.note=s;save();shClose();wRenderEx(i)}
+function wXn(a){const o={};a.exs.forEach(x=>{if(x.note&&x.note.trim())o[exId(x.ex)]=x.note.trim()});return o}
+function exPinHtml(k){const pn=exNotes()[k];
+  return pn?`<div class="card xpin" role="button" tabindex="0" onclick="exPinEdit(${gkI(k)})"><div class="xph">${IC.pin}<b>${t('xnPin')}</b><span>${IC.edit}</span></div><p>${esc(pn)}</p></div>`
+    :`<button class="btn ghost" style="margin-bottom:12px" onclick="exPinEdit(${gkI(k)})">${IC.pin} ${t('xnAddPin')}</button>`}
+function exPinEdit(ki){const k=typeof ki==='number'?GKA[ki]:ki;const pn=exNotes()[k]||'';
+  shShow(exLbl(k),`<div class="f"><div class="w4"><label for="xnp">${t('xnPin')}</label><textarea id="xnp" rows="4" placeholder="${esc(t('xnPinP'))}">${esc(pn)}</textarea><div class="note">${t('xnPinN')}</div></div>
+  <div class="w4"><button class="btn" onclick="exPinSave(${gkI(k)})">${t('g_save')}</button></div>${pn?`<div class="w4"><button class="btn ghost bad" onclick="document.getElementById('xnp').value='';exPinSave(${gkI(k)})">${t('del')}</button></div>`:''}</div>`)}
+function exPinSave(ki){const k=typeof ki==='number'?GKA[ki]:ki,n=exNotes(),p=val('xnp');if(p)n[k]=p;else delete n[k];save();shClose();render()}
+function wxSesNote(W,k){const v=W&&W.xn&&W.xn[k];return v?`<div class="wxnt sum">${IC.note}<span>${esc(v)}</span></div>`:''}
+Object.assign(I,{g_setDeleted:['Série smazána','Set deleted'],xnBtn:['Poznámka','Note'],xnPin:['Připnutá poznámka','Pinned note'],xnAddPin:['Přidat připnutou poznámku','Add a pinned note'],
+ xnPinP:['Např. sedadlo na 4, úchop na šířku ramen…','E.g. seat at 4, shoulder-width grip…'],xnPinN:['Zůstane u cviku ve všech trénincích, dokud ji nesmažeš.','Stays with the exercise in every workout until you delete it.'],
+ xnSes:['Poznámka k dnešnímu tréninku','Note for this workout'],xnSesP:['Např. levé rameno trochu bolelo, příště +2,5 kg','E.g. left shoulder felt off, next time +2.5 kg'],xnSesN:['Uloží se jen k tomuto tréninku – uvidíš ji v historii cviku.','Saved with this workout only – you will see it in the exercise history.']});
+/* ===== v15 running training log: intervals & quality sessions ===== */
+const RLT0=[...[200,400,500,600,800,1000,1600,2000,3000].map(v=>({id:'d'+v,k:'d',v})),...[60,120,240,360].map(v=>({id:'t'+v,k:'t',v})),
+  {id:'thr',k:'c'},{id:'tempo',k:'c'},{id:'z2',k:'c'},{id:'reg',k:'c'}];
+let RLD=null,rlF='all';
+const rlAll=()=>S.rl=S.rl||[];
+const rlTypes=()=>RLT0.concat(S.rlt=S.rlt||[]);
+const rlType=id=>rlTypes().find(x=>x.id===id)||null;
+function rlLab(ty){const x=typeof ty==='string'?rlType(ty):ty;if(!x)return '?';if(x.name)return x.name;
+  if(x.k==='d')return x.v>=1000&&x.v%1000===0?nf(x.v/1000)+' km':x.v+' m';if(x.k==='t')return x.v%60===0?(x.v/60)+' min':mmss(x.v);return t('rl_'+x.id)}
+const rlSec=(m,s)=>{const a=parseInt(m,10)||0,b=parseInt(s,10)||0;return a*60+b};
+const rlMS=x=>x>0?{m:String(Math.floor(x/60)),s:String(Math.round(x%60)).padStart(2,'0')}:{m:'',s:''};
+/* ---- maths for one block (works on saved records) ---- */
+function rlBlock(b){const T=rlType(b.ty)||{k:'c'},n=Math.max(1,b.n||1),reps=[];
+  for(let i=0;i<n;i++){const x=b.ps&&b.ps.length?(b.ps.length===1?b.ps[0]:b.ps[i]||0):0;let dist=0,time=0,pace=0;
+    if(T.k==='d'){dist=T.v;if(b.pm==='r'){time=x;pace=x>0?x/dist*1000:0}else{pace=x;time=x>0?x*dist/1000:0}}
+    else{time=T.k==='t'?T.v:(b.dur||0)*60;pace=x;dist=pace>0&&time>0?time/pace*1000:0}
+    reps.push({dist,time,pace})}
+  const ok=reps.filter(r=>r.pace>0&&r.dist>0),D=ok.reduce((a,r)=>a+r.dist,0),Tm=ok.reduce((a,r)=>a+r.time,0);
+  return{T,n,reps,avg:D>0?Tm/D*1000:0,best:ok.length?Math.min(...ok.map(r=>r.pace)):0,dist:reps.reduce((a,r)=>a+r.dist,0),time:reps.reduce((a,r)=>a+r.time,0)}}
+function rlBlockTxt(b){const B=rlBlock(b),T=B.T;let s=(T.k==='c'&&B.n===1?'':B.n+'× ')+(T.k==='c'?rlLab(b.ty)+(b.dur?' '+nf(b.dur)+' min':''):rlLab(b.ty));
+  if(B.avg>0){s+=` @ ${mmss(B.avg)}/km`;if(T.k==='d'&&B.reps[0].time>0)s+=` (Ø ${mmss(B.reps.reduce((a,r)=>a+r.time,0)/B.n)})`}
+  if(b.rest)s+=` · ${t('rlRestS')} ${b.rest}`;return s}
+function rlSum(r){const B=(r.b||[]).map(rlBlock);return{dist:B.reduce((a,x)=>a+x.dist,0),time:B.reduce((a,x)=>a+x.time,0)}}
+/* ---- cardio main card ---- */
+function rlCard(){const L=rlAll().slice().sort((a,b)=>b.date.localeCompare(a.date)),last=L[0],m0=todayS().slice(0,7),nm=L.filter(r=>r.date.slice(0,7)===m0).length;
+  return `<div class="card rlc"><div class="rlh"><span class="rli">${IC.note}</span><div><b>${t('rlT')}</b><small>${L.length?t('rlCnt').replace('{n}',nm):t('rlSub')}</small></div></div>
+  ${last?`<button class="rlx" onclick="rlEdit('${last.id}')"><small>${dstr(last.date,{weekday:'short',day:'numeric',month:'numeric'})}</small>${(last.b||[]).slice(0,2).map(b=>`<b>${esc(rlBlockTxt(b))}</b>`).join('')}</button>`:''}
+  <div class="rlb"><button class="btn" onclick="rlNew()">${IC.plus}<span>${t('rlAdd')}</span></button>${L.length?`<button class="btn ghost" onclick="rlF='all';cvGo('rl')">${t('rlOpen')}</button>`:''}</div></div>`}
+/* ---- list + progress ---- */
+function rlList(){const L=rlAll().slice().sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id)));
+  const used=[...new Set(L.flatMap(r=>(r.b||[]).map(b=>b.ty)))].filter(id=>rlType(id)),ord=id=>{const i=RLT0.findIndex(x=>x.id===id);return i<0?99:i};used.sort((a,b)=>ord(a)-ord(b));
+  if(rlF!=='all'&&!used.includes(rlF))rlF='all';
+  const chips=used.length?`<div class="chips rlf"><button class="chip" aria-pressed="${rlF==='all'}" onclick="rlF='all';render()">${t('all')}</button>${used.map(id=>`<button class="chip" aria-pressed="${rlF===id}" onclick="rlF='${id}';render()">${esc(rlLab(id))}</button>`).join('')}</div>`:'';
+  const LL=rlF==='all'?L:L.filter(r=>(r.b||[]).some(b=>b.ty===rlF));
+  let stats='';
+  if(rlF!=='all'){const pts=LL.slice().reverse().map(r=>{const bs=r.b.filter(b=>b.ty===rlF).map(rlBlock).filter(x=>x.avg>0);if(!bs.length)return null;const D0=bs.reduce((a,x)=>a+x.reps.filter(q=>q.pace>0).reduce((s,q)=>s+q.dist,0),0),T0=bs.reduce((a,x)=>a+x.reps.filter(q=>q.pace>0).reduce((s,q)=>s+q.time,0),0);return{d:r.date,p:T0/D0*1000,best:Math.min(...bs.map(x=>x.best))}}).filter(Boolean);
+    if(pts.length){const best=pts.reduce((a,x)=>x.p<a.p?x:a,pts[0]),lastP=pts[pts.length-1],first=pts[0],dlt=lastP.p-first.p;
+      stats=`<div class="card"><div class="stat" style="grid-template-columns:repeat(3,1fr)"><div><b>${mmss(lastP.p)}</b><span>${t('rlLast')}</span></div><div><b>${mmss(best.p)}</b><span>${t('rlBest')} · ${dstr(best.d,{day:'numeric',month:'numeric'})}</span></div><div><b>${pts.length}×</b><span>${t('rlSess')}</span></div></div>
+      ${pts.length>1?`<div class="rlsp">${spark(pts.map(x=>-x.p),'var(--brand)')}</div><div class="note" style="margin:4px 0 0">${t('rlTrend')}: <b class="${dlt<0?'ok':dlt>0?'bad':''}">${dlt<0?'−':'+'}${mmss(Math.abs(dlt))}/km</b> ${t('rlSince')} ${dstr(first.d,{day:'numeric',month:'numeric',year:'2-digit'})}</div>`:''}</div>`}}
+  let cur='',list='';
+  LL.forEach(r=>{const mk=r.date.slice(0,7);if(mk!==cur){cur=mk;list+=`<h2>${dstr(r.date,{month:'long',year:'numeric'})}</h2>`}
+    const s=rlSum(r);
+    list+=`<button class="card rle" onclick="rlEdit('${r.id}')"><div class="rled"><b>${dstr(r.date,{weekday:'short',day:'numeric',month:'numeric'})}</b>${s.dist>0?`<span>${nf(r1(s.dist/1000))} km ${t('rlQ')}</span>`:''}</div>
+    ${(r.b||[]).map(b=>`<div class="rlbl${rlF!=='all'&&b.ty!==rlF?' dim':''}">${esc(rlBlockTxt(b))}</div>`).join('')}
+    <div class="rlm">${r.rpe?`<span class="pill">${t('rlRpeS')} ${r.rpe}/10</span>`:''}${r.hr?`<span class="pill">♥ ${r.hr}${r.mhr?' / '+r.mhr:''}</span>`:''}</div>${r.note?`<div class="note" style="margin:6px 0 0">${esc(r.note)}</div>`:''}</button>`});
+  return `<button class="btn" style="margin:4px 0 14px" onclick="rlNew()">${IC.plus} ${t('rlAdd')}</button>${chips}${stats}${list||emptyCard('rlEmpty')}`}
+/* ---- editor ---- */
+function rlNewBlock(ty){return{ty:ty||'d400',n:ty&&rlType(ty)&&rlType(ty).k==='c'?1:6,pm:'p',one:true,px:[{m:'',s:''}],dur:'',rest:''}}
+function rlNew(){RLD={id:'',date:D,b:[rlNewBlock()],rpe:0,hr:'',mhr:'',note:''};cvGo('rle')}
+function rlEdit(id){const r=rlAll().find(x=>String(x.id)===String(id));if(!r)return;
+  RLD={id:r.id,date:r.date,rpe:r.rpe||0,hr:r.hr?String(r.hr):'',mhr:r.mhr?String(r.mhr):'',note:r.note||'',
+    b:(r.b||[]).map(b=>({ty:b.ty,n:b.n||1,pm:b.pm||'p',one:!(b.ps&&b.ps.length>1),px:(b.ps&&b.ps.length?b.ps:[0]).map(rlMS),dur:b.dur?String(b.dur):'',rest:b.rest||''}))};
+  if(!RLD.b.length)RLD.b=[rlNewBlock()];cvGo('rle')}
+function rlPaceIn(bi,ri){const b=RLD.b[bi],x=b.px[ri]||{m:'',s:''},T=rlType(b.ty)||{k:'c'},rep=T.k==='d'&&b.pm==='r';
+  return `<div class="tseg rlp"><input inputmode="numeric" maxlength="2" value="${esc(x.m)}" placeholder="${rep?'m':'m'}" aria-label="min" oninput="rlPx(${bi},${ri},'m',this.value)"><span>:</span><input inputmode="numeric" maxlength="2" value="${esc(x.s)}" placeholder="ss" aria-label="s" oninput="rlPx(${bi},${ri},'s',this.value)"></div>`}
+function rlBlockHtml(b,bi){const T=rlType(b.ty)||{k:'c'},n=b.n,many=!b.one&&n>1,B=rlBlock(rlOut(b));
+  const pl=T.k==='d'&&b.pm==='r'?t('rlRepTime'):t('rlPace');
+  return `<div class="card rlbk"><div class="rlbh"><button class="rlty" onclick="rlTySheet(${bi})"><small>${t('rlType')}</small><b>${esc(rlLab(b.ty))}</b>${IC.chv}</button>${RLD.b.length>1?`<button class="ib2" aria-label="${t('del')}" onclick="rlRmBlock(${bi})">${IC.trash}</button>`:''}</div>
+  <div class="rlrow"><span>${T.k==='c'?t('rlBlocks'):t('rlReps')}</span><div class="stp"><button onclick="rlN(${bi},-1)" aria-label="−">−</button><b>${n}×</b><button onclick="rlN(${bi},1)" aria-label="+">+</button></div></div>
+  ${T.k==='c'?`<div class="f" style="margin:0"><div class="w4"><label>${t('rlDur')}</label><input inputmode="decimal" value="${esc(b.dur)}" placeholder="min" oninput="rlSet(${bi},'dur',this.value)"></div></div>`:''}
+  ${T.k==='d'?`<div class="seg2"><button aria-pressed="${b.pm!=='r'}" onclick="rlPm(${bi},'p')">${t('rlPace')}</button><button aria-pressed="${b.pm==='r'}" onclick="rlPm(${bi},'r')">${t('rlRepTime')}</button></div>`:''}
+  <div class="rlpl"><label>${pl}${T.k==='d'&&b.pm==='r'?'':' (/km)'}</label>${many?`<div class="rlpg">${b.px.map((x,ri)=>`<div><small>${ri+1}.</small>${rlPaceIn(bi,ri)}</div>`).join('')}</div>`:rlPaceIn(bi,0)}</div>
+  ${n>1?`<label class="tg"><input type="checkbox" ${many?'checked':''} onchange="rlOne(${bi},!this.checked)"><span>${t('rlEach')}</span></label>`:''}
+  <div class="f" style="margin:10px 0 0"><div class="w4"><label>${t('rlRest')}</label><input value="${esc(b.rest)}" maxlength="40" placeholder="${esc(t('rlRestP'))}" oninput="rlSet(${bi},'rest',this.value)"></div></div>
+  <div class="rlcalc" id="rlc${bi}">${rlCalcTxt(B)}</div></div>`}
+function rlCalcTxt(B){if(!(B.avg>0))return '';const T=B.T;return `${t('rlAvg')} <b>${mmss(B.avg)}/km</b>${T.k==='d'?` · ${t('rlRepTime')} Ø <b>${mmss(B.reps.reduce((a,r)=>a+r.time,0)/B.n)}</b>`:''}${B.dist>0?` · ${nf(r1(B.dist/1000))} km`:''}`}
+function rlEditV(){if(!RLD){cvBack();return ''}const R=RLD;
+  return `<div class="f" style="margin:4px 0 8px"><div class="w4"><label for="rld">${t('pDate')}</label><input id="rld" type="date" value="${R.date}" oninput="RLD.date=this.value"></div></div>
+  ${R.b.map(rlBlockHtml).join('')}
+  <button class="btn ghost" style="margin:0 0 16px" onclick="rlAddBlock()">${IC.plus} ${t('rlAddBlock')}</button>
+  <div class="card"><div class="lbl" style="margin-top:0">${t('rlRpe')}</div><div class="chips rpe">${[1,2,3,4,5,6,7,8,9,10].map(v=>`<button class="chip" aria-pressed="${R.rpe===v}" onclick="RLD.rpe=RLD.rpe===${v}?0:${v};render()">${v}</button>`).join('')}</div>
+  <div class="f"><div class="w2"><label for="rlhr">${t('hr')}</label><input id="rlhr" inputmode="numeric" value="${esc(R.hr)}" placeholder="bpm" oninput="RLD.hr=this.value"></div><div class="w2"><label for="rlmhr">${t('c_maxHr')}</label><input id="rlmhr" inputmode="numeric" value="${esc(R.mhr)}" placeholder="bpm" oninput="RLD.mhr=this.value"></div>
+  <div class="w4"><label for="rlnt">${t('note')}</label><textarea id="rlnt" rows="3" placeholder="${esc(t('rlNoteP'))}" oninput="RLD.note=this.value">${esc(R.note)}</textarea></div></div></div>
+  <button class="btn" onclick="rlSave()">${t('g_save')}</button>${R.id?`<button class="btn ghost bad" style="margin-top:10px" onclick="rlDel('${R.id}')">${t('del')}</button>`:''}`}
+function rlRefreshCalc(bi){const e=document.getElementById('rlc'+bi);if(e)e.innerHTML=rlCalcTxt(rlBlock(rlOut(RLD.b[bi])))}
+function rlPx(bi,ri,f,v){const b=RLD.b[bi];b.px[ri]=b.px[ri]||{m:'',s:''};b.px[ri][f]=v.replace(/\D/g,'').slice(0,2);rlRefreshCalc(bi)}
+function rlSet(bi,f,v){RLD.b[bi][f]=v;if(f==='dur')rlRefreshCalc(bi)}
+function rlN(bi,d){const b=RLD.b[bi];b.n=Math.max(1,Math.min(60,(b.n||1)+d));if(!b.one){while(b.px.length<b.n)b.px.push(Object.assign({},b.px[b.px.length-1]||{m:'',s:''}));b.px.length=b.n}render()}
+function rlOne(bi,one){const b=RLD.b[bi];b.one=one;if(one)b.px=[b.px[0]||{m:'',s:''}];else{const f=b.px[0]||{m:'',s:''};b.px=Array.from({length:b.n},(_,i)=>Object.assign({},b.px[i]||f))}render()}
+function rlPm(bi,pm){const b=RLD.b[bi];if(b.pm===pm)return;const T=rlType(b.ty);if(T&&T.k==='d')b.px=b.px.map(x=>{const v=rlSec(x.m,x.s);if(!v)return x;return rlMS(pm==='r'?v*T.v/1000:v/T.v*1000)});b.pm=pm;render()}
+function rlAddBlock(){const last=RLD.b[RLD.b.length-1];RLD.b.push(rlNewBlock(last?last.ty:'d400'));render()}
+function rlRmBlock(bi){RLD.b.splice(bi,1);render()}
+function rlTySheet(bi){const g=(k,l)=>{const L=rlTypes().filter(x=>x.k===k&&!x.name);return L.length?`<div class="lbl">${l}</div><div class="chips">${L.map(x=>`<button class="chip" aria-pressed="${RLD.b[bi].ty===x.id}" onclick="rlTy(${bi},'${x.id}')">${esc(rlLab(x))}</button>`).join('')}</div>`:''};
+  const C=(S.rlt||[]);
+  shShow(t('rlType'),g('d',t('rlGd'))+g('t',t('rlGt'))+g('c',t('rlGc'))+`<div class="lbl">${t('rlGu')}</div><div class="chips">${C.map(x=>`<button class="chip" aria-pressed="${RLD.b[bi].ty===x.id}" onclick="rlTy(${bi},'${x.id}')">${esc(x.name)}</button>`).join('')}<button class="chip" onclick="rlCtOpen(${bi})">${IC.plus} ${t('rlNewType')}</button></div>`)}
+function rlTy(bi,id){const b=RLD.b[bi],T=rlType(id);if(!T)return;const was=rlType(b.ty);b.ty=id;if(T.k==='c'&&(!was||was.k!=='c'))b.n=1;if(T.k!=='d')b.pm='p';shClose();render()}
+let rlCtK='d';
+function rlCtOpen(bi){rlCtK='d';shShow(t('rlNewType'),rlCtHtml(bi))}
+function rlCtHtml(bi){return `<div class="f"><div class="w4"><label for="rctn">${t('rlTyName')}</label><input id="rctn" maxlength="30" placeholder="${esc(t('rlTyNameP'))}"></div></div>
+  <div class="lbl">${t('rlTyKind')}</div><div class="seg2">${[['d',t('rlKd')],['t',t('rlKt')],['c',t('rlKc')]].map(([k,l])=>`<button aria-pressed="${rlCtK===k}" onclick="rlCtK='${k}';const n=document.getElementById('rctn').value;document.getElementById('shc').innerHTML=rlCtHtml(${bi});document.getElementById('rctn').value=n">${l}</button>`).join('')}</div>
+  ${rlCtK==='c'?'':`<div class="f" style="margin-top:12px"><div class="w4"><label for="rctv">${rlCtK==='d'?t('rlKdV'):t('rlKtV')}</label><input id="rctv" inputmode="numeric" placeholder="${rlCtK==='d'?'1200':'90'}"></div></div>`}
+  <button class="btn" style="margin-top:14px" onclick="rlCtSave(${bi})">${t('g_save')}</button>`}
+function rlCtSave(bi){const nm=val('rctn'),k=rlCtK,v=k==='c'?0:Math.round(num('rctv'));
+  if(k!=='c'&&!(v>0)){document.getElementById('rctv').focus();return}
+  const name=nm||(k==='d'?v+' m':k==='t'?(v%60===0?v/60+' min':mmss(v)):t('rlKc'));
+  const x={id:'u'+uid(),name,k,v};(S.rlt=S.rlt||[]).push(x);save();rlTy(bi,x.id)}
+function rlOut(b){const T=rlType(b.ty)||{k:'c'},ps=(b.one?[b.px[0]||{m:'',s:''}]:b.px).map(x=>rlSec(x.m,x.s));
+  return{ty:b.ty,n:Math.max(1,b.n||1),pm:T.k==='d'?(b.pm||'p'):'p',ps:ps.every(v=>!v)?[]:ps,dur:T.k==='c'?(pf(b.dur)||0):0,rest:(b.rest||'').trim()}}
+function rlSave(){const R=RLD;if(!R)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(R.date))R.date=D;
+  const rec={id:R.id||uid(),date:R.date,b:R.b.map(rlOut),rpe:R.rpe||0,hr:Math.round(pf(R.hr)||0),mhr:Math.round(pf(R.mhr)||0),note:(R.note||'').trim()};
+  const L=rlAll(),i=L.findIndex(x=>String(x.id)===String(rec.id));if(i>=0)L[i]=rec;else L.push(rec);
+  RLD=null;save();cStack=cStack.filter(x=>x.v!=='rle'&&x.v!=='rl');cvRep('rl');toast(t('rlSaved'))}
+let rlUnd=null;
+function rlDel(id){const L=rlAll(),i=L.findIndex(x=>String(x.id)===String(id));if(i<0)return;rlUnd=L[i];L.splice(i,1);RLD=null;save();cStack=cStack.filter(x=>x.v!=='rle'&&x.v!=='rl');cvRep('rl');toast(t('rlDeleted'),{act:t('undo'),fn:'rlUndo()',ms:6000})}
+function rlUndo(){if(!rlUnd)return;rlAll().push(rlUnd);rlUnd=null;save();render()}
+Object.assign(I,{rlT:['Běžecký log','Running log'],rlSub:['Intervaly, tempa a kvalitní tréninky','Intervals, paces and quality sessions'],rlCnt:['{n}× tento měsíc','{n}× this month'],rlAdd:['Zapsat trénink','Log a session'],rlOpen:['Celý log','Open log'],
+ rlNewT:['Nový trénink','New session'],rlEdT:['Úprava tréninku','Edit session'],rlType:['Typ','Type'],rlReps:['Opakování','Repetitions'],rlBlocks:['Počet úseků','Number of blocks'],rlDur:['Délka úseku (min)','Block length (min)'],
+ rlPace:['Tempo','Pace'],rlRepTime:['Čas úseku','Rep time'],rlEach:['Zadat každé opakování zvlášť','Enter each repetition separately'],rlRest:['Pauza mezi úseky','Recovery between reps'],rlRestP:['např. 90 s klus, 200 m výklus','e.g. 90 s jog, 200 m'],rlRestS:['p','rec'],
+ rlAvg:['Ø tempo','Avg pace'],rlAddBlock:['Přidat další část (např. 4× 200 m na konec)','Add another part (e.g. 4× 200 m at the end)'],rlRpe:['Náročnost (RPE)','Effort (RPE)'],rlRpeS:['RPE','RPE'],rlNoteP:['Jak se běželo, počasí, povrch…','How it felt, weather, surface…'],
+ rlGd:['Úseky na vzdálenost','Distance reps'],rlGt:['Úseky na čas','Time reps'],rlGc:['Souvislé běhy','Continuous runs'],rlGu:['Vlastní','Custom'],rlNewType:['Vlastní typ','Custom type'],
+ rlTyName:['Název','Name'],rlTyNameP:['např. 1200 m, Fartlek, Kopce 60 s','e.g. 1200 m, Fartlek, Hills 60 s'],rlTyKind:['Druh','Kind'],rlKd:['Vzdálenost','Distance'],rlKt:['Čas','Time'],rlKc:['Souvislý','Continuous'],rlKdV:['Délka úseku (m)','Rep length (m)'],rlKtV:['Délka úseku (s)','Rep length (s)'],
+ rl_thr:['Threshold','Threshold'],rl_tempo:['Tempo','Tempo'],rl_z2:['Zóna 2','Zone 2'],rl_reg:['Regenerační','Recovery'],
+ rlLast:['Ø tempo naposledy','Last avg pace'],rlBest:['nejlepší','best'],rlSess:['tréninků','sessions'],rlTrend:['Vývoj','Progress'],rlSince:['od','since'],rlQ:['kvalitní práce','quality work'],
+ rlEmpty:['Zatím žádný zapsaný trénink. Zapiš první intervaly – uvidíš tu vývoj temp pro každý typ úseku.','No sessions yet. Log your first intervals – you will see how your pace develops for every rep type.'],
+ rlSaved:['Trénink uložen do logu','Session saved'],rlDeleted:['Trénink smazán','Session deleted']});
 
 render();
 </script>
