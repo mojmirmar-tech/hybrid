@@ -5549,7 +5549,9 @@ Object.assign(I,{g_setDeleted:['Série smazána','Set deleted'],xnBtn:['Poznámk
 /* ===== v15 running training log: intervals & quality sessions ===== */
 const RLT0=[...[200,400,500,600,800,1000,1600,2000,3000].map(v=>({id:'d'+v,k:'d',v})),...[60,120,240,360].map(v=>({id:'t'+v,k:'t',v})),
   {id:'thr',k:'c'},{id:'tempo',k:'c'},{id:'z2',k:'c'},{id:'reg',k:'c'}];
-let RLD=null,rlF='all';
+let RLD=null,rlF='all',rlS='all';
+const RLSF=['out','tm','trk'];
+const rlRest=x=>x>0?(x<120?x+' s':mmss(x)+' min'):'';
 const rlAll=()=>S.rl=S.rl||[];
 const rlTypes=()=>RLT0.concat(S.rlt=S.rlt||[]);
 const rlType=id=>rlTypes().find(x=>x.id===id)||null;
@@ -5567,7 +5569,7 @@ function rlBlock(b){const T=rlType(b.ty)||{k:'c'},n=Math.max(1,b.n||1),reps=[];
   return{T,n,reps,avg:D>0?Tm/D*1000:0,best:ok.length?Math.min(...ok.map(r=>r.pace)):0,dist:reps.reduce((a,r)=>a+r.dist,0),time:reps.reduce((a,r)=>a+r.time,0)}}
 function rlBlockTxt(b){const B=rlBlock(b),T=B.T;let s=(T.k==='c'&&B.n===1?'':B.n+'× ')+(T.k==='c'?rlLab(b.ty)+(b.dur?' '+nf(b.dur)+' min':''):rlLab(b.ty));
   if(B.avg>0){s+=` @ ${mmss(B.avg)}/km`;if(T.k==='d'&&B.reps[0].time>0)s+=` (Ø ${mmss(B.reps.reduce((a,r)=>a+r.time,0)/B.n)})`}
-  if(b.rest)s+=` · ${t('rlRestS')} ${b.rest}`;return s}
+  if(b.rs>0||b.rest)s+=` · ${t('rlRestS')} ${[rlRest(b.rs),b.rest].filter(Boolean).join(' ')}`;return s}
 function rlSum(r){const B=(r.b||[]).map(rlBlock);return{dist:B.reduce((a,x)=>a+x.dist,0),time:B.reduce((a,x)=>a+x.time,0)}}
 /* ---- cardio main card ---- */
 function rlCard(){const L=rlAll().slice().sort((a,b)=>b.date.localeCompare(a.date)),last=L[0],m0=todayS().slice(0,7),nm=L.filter(r=>r.date.slice(0,7)===m0).length;
@@ -5579,7 +5581,9 @@ function rlList(){const L=rlAll().slice().sort((a,b)=>b.date.localeCompare(a.dat
   const used=[...new Set(L.flatMap(r=>(r.b||[]).map(b=>b.ty)))].filter(id=>rlType(id)),ord=id=>{const i=RLT0.findIndex(x=>x.id===id);return i<0?99:i};used.sort((a,b)=>ord(a)-ord(b));
   if(rlF!=='all'&&!used.includes(rlF))rlF='all';
   const chips=used.length?`<div class="chips rlf"><button class="chip" aria-pressed="${rlF==='all'}" onclick="rlF='all';render()">${t('all')}</button>${used.map(id=>`<button class="chip" aria-pressed="${rlF===id}" onclick="rlF='${id}';render()">${esc(rlLab(id))}</button>`).join('')}</div>`:'';
-  const LL=rlF==='all'?L:L.filter(r=>(r.b||[]).some(b=>b.ty===rlF));
+  const usedS=RLSF.filter(k=>L.some(r=>r.sf===k));if(rlS!=='all'&&!usedS.includes(rlS))rlS='all';
+  const chipsS=usedS.length?`<div class="chips rlf"><button class="chip" aria-pressed="${rlS==='all'}" onclick="rlS='all';render()">${t('rlSfAll')}</button>${usedS.map(k=>`<button class="chip" aria-pressed="${rlS===k}" onclick="rlS='${k}';render()">${t('rlSf_'+k)}</button>`).join('')}</div>`:'';
+  const LL=(rlF==='all'?L:L.filter(r=>(r.b||[]).some(b=>b.ty===rlF))).filter(r=>rlS==='all'||r.sf===rlS);
   let stats='';
   if(rlF!=='all'){const pts=LL.slice().reverse().map(r=>{const bs=r.b.filter(b=>b.ty===rlF).map(rlBlock).filter(x=>x.avg>0);if(!bs.length)return null;const D0=bs.reduce((a,x)=>a+x.reps.filter(q=>q.pace>0).reduce((s,q)=>s+q.dist,0),0),T0=bs.reduce((a,x)=>a+x.reps.filter(q=>q.pace>0).reduce((s,q)=>s+q.time,0),0);return{d:r.date,p:T0/D0*1000,best:Math.min(...bs.map(x=>x.best))}}).filter(Boolean);
     if(pts.length){const best=pts.reduce((a,x)=>x.p<a.p?x:a,pts[0]),lastP=pts[pts.length-1],first=pts[0],dlt=lastP.p-first.p;
@@ -5590,14 +5594,14 @@ function rlList(){const L=rlAll().slice().sort((a,b)=>b.date.localeCompare(a.dat
     const s=rlSum(r);
     list+=`<button class="card rle" onclick="rlEdit('${r.id}')"><div class="rled"><b>${dstr(r.date,{weekday:'short',day:'numeric',month:'numeric'})}</b>${s.dist>0?`<span>${nf(r1(s.dist/1000))} km ${t('rlQ')}</span>`:''}</div>
     ${(r.b||[]).map(b=>`<div class="rlbl${rlF!=='all'&&b.ty!==rlF?' dim':''}">${esc(rlBlockTxt(b))}</div>`).join('')}
-    <div class="rlm">${r.rpe?`<span class="pill">${t('rlRpeS')} ${r.rpe}/10</span>`:''}${r.hr?`<span class="pill">♥ ${r.hr}${r.mhr?' / '+r.mhr:''}</span>`:''}</div>${r.note?`<div class="note" style="margin:6px 0 0">${esc(r.note)}</div>`:''}</button>`});
-  return `<button class="btn" style="margin:4px 0 14px" onclick="rlNew()">${IC.plus} ${t('rlAdd')}</button>${chips}${stats}${list||emptyCard('rlEmpty')}`}
+    <div class="rlm">${r.sf?`<span class="pill">${t('rlSf_'+r.sf)}</span>`:''}${r.rpe?`<span class="pill">${t('rlRpeS')} ${r.rpe}/10</span>`:''}${r.hr?`<span class="pill">♥ ${r.hr}${r.mhr?' / '+r.mhr:''}</span>`:''}</div>${r.note?`<div class="note" style="margin:6px 0 0">${esc(r.note)}</div>`:''}</button>`});
+  return `<button class="btn" style="margin:4px 0 14px" onclick="rlNew()">${IC.plus} ${t('rlAdd')}</button>${chips}${chipsS}${stats}${list||emptyCard('rlEmpty')}`}
 /* ---- editor ---- */
-function rlNewBlock(ty){return{ty:ty||'d400',n:ty&&rlType(ty)&&rlType(ty).k==='c'?1:6,pm:'p',one:true,px:[{m:'',s:''}],dur:'',rest:''}}
-function rlNew(){RLD={id:'',date:D,b:[rlNewBlock()],rpe:0,hr:'',mhr:'',note:''};cvGo('rle')}
+function rlNewBlock(ty,rs){return{ty:ty||'d400',n:ty&&rlType(ty)&&rlType(ty).k==='c'?1:6,pm:'p',one:true,px:[{m:'',s:''}],dur:'',rs:rs||'',rest:''}}
+function rlNew(){const last=rlAll().slice().sort((a,b)=>b.date.localeCompare(a.date))[0];RLD={id:'',date:D,sf:last&&last.sf||'',b:[rlNewBlock()],rpe:0,hr:'',mhr:'',note:''};cvGo('rle')}
 function rlEdit(id){const r=rlAll().find(x=>String(x.id)===String(id));if(!r)return;
-  RLD={id:r.id,date:r.date,rpe:r.rpe||0,hr:r.hr?String(r.hr):'',mhr:r.mhr?String(r.mhr):'',note:r.note||'',
-    b:(r.b||[]).map(b=>({ty:b.ty,n:b.n||1,pm:b.pm||'p',one:!(b.ps&&b.ps.length>1),px:(b.ps&&b.ps.length?b.ps:[0]).map(rlMS),dur:b.dur?String(b.dur):'',rest:b.rest||''}))};
+  RLD={id:r.id,date:r.date,sf:r.sf||'',rpe:r.rpe||0,hr:r.hr?String(r.hr):'',mhr:r.mhr?String(r.mhr):'',note:r.note||'',
+    b:(r.b||[]).map(b=>({ty:b.ty,n:b.n||1,pm:b.pm||'p',one:!(b.ps&&b.ps.length>1),px:(b.ps&&b.ps.length?b.ps:[0]).map(rlMS),dur:b.dur?String(b.dur):'',rs:b.rs?String(b.rs):'',rest:b.rest||''}))};
   if(!RLD.b.length)RLD.b=[rlNewBlock()];cvGo('rle')}
 function rlPaceIn(bi,ri){const b=RLD.b[bi],x=b.px[ri]||{m:'',s:''},T=rlType(b.ty)||{k:'c'},rep=T.k==='d'&&b.pm==='r';
   return `<div class="tseg rlp"><input inputmode="numeric" maxlength="2" value="${esc(x.m)}" placeholder="${rep?'m':'m'}" aria-label="min" oninput="rlPx(${bi},${ri},'m',this.value)"><span>:</span><input inputmode="numeric" maxlength="2" value="${esc(x.s)}" placeholder="ss" aria-label="s" oninput="rlPx(${bi},${ri},'s',this.value)"></div>`}
@@ -5609,11 +5613,12 @@ function rlBlockHtml(b,bi){const T=rlType(b.ty)||{k:'c'},n=b.n,many=!b.one&&n>1,
   ${T.k==='d'?`<div class="seg2"><button aria-pressed="${b.pm!=='r'}" onclick="rlPm(${bi},'p')">${t('rlPace')}</button><button aria-pressed="${b.pm==='r'}" onclick="rlPm(${bi},'r')">${t('rlRepTime')}</button></div>`:''}
   <div class="rlpl"><label>${pl}${T.k==='d'&&b.pm==='r'?'':' (/km)'}</label>${many?`<div class="rlpg">${b.px.map((x,ri)=>`<div><small>${ri+1}.</small>${rlPaceIn(bi,ri)}</div>`).join('')}</div>`:rlPaceIn(bi,0)}</div>
   ${n>1?`<label class="tg"><input type="checkbox" ${many?'checked':''} onchange="rlOne(${bi},!this.checked)"><span>${t('rlEach')}</span></label>`:''}
-  <div class="f" style="margin:10px 0 0"><div class="w4"><label>${t('rlRest')}</label><input value="${esc(b.rest)}" maxlength="40" placeholder="${esc(t('rlRestP'))}" oninput="rlSet(${bi},'rest',this.value)"></div></div>
+  <div class="f" style="margin:10px 0 0"><div class="w2"><label>${t('rlRestSec')}</label><input inputmode="numeric" value="${esc(b.rs||'')}" placeholder="90" oninput="rlSet(${bi},'rs',this.value.replace(/\D/g,''))"></div><div class="w2"><label>${t('rlRestKind')}</label><input value="${esc(b.rest)}" maxlength="30" placeholder="${esc(t('rlRestP'))}" oninput="rlSet(${bi},'rest',this.value)"></div></div>
   <div class="rlcalc" id="rlc${bi}">${rlCalcTxt(B)}</div></div>`}
 function rlCalcTxt(B){if(!(B.avg>0))return '';const T=B.T;return `${t('rlAvg')} <b>${mmss(B.avg)}/km</b>${T.k==='d'?` · ${t('rlRepTime')} Ø <b>${mmss(B.reps.reduce((a,r)=>a+r.time,0)/B.n)}</b>`:''}${B.dist>0?` · ${nf(r1(B.dist/1000))} km`:''}`}
 function rlEditV(){if(!RLD){cvBack();return ''}const R=RLD;
   return `<div class="f" style="margin:4px 0 8px"><div class="w4"><label for="rld">${t('pDate')}</label><input id="rld" type="date" value="${R.date}" oninput="RLD.date=this.value"></div></div>
+  <div class="lbl" style="margin-top:0">${t('rlSf')}</div><div class="seg2">${RLSF.map(k=>`<button aria-pressed="${R.sf===k}" onclick="RLD.sf=RLD.sf==='${k}'?'':'${k}';render()">${t('rlSf_'+k)}</button>`).join('')}</div>
   ${R.b.map(rlBlockHtml).join('')}
   <button class="btn ghost" style="margin:0 0 16px" onclick="rlAddBlock()">${IC.plus} ${t('rlAddBlock')}</button>
   <div class="card"><div class="lbl" style="margin-top:0">${t('rlRpe')}</div><div class="chips rpe">${[1,2,3,4,5,6,7,8,9,10].map(v=>`<button class="chip" aria-pressed="${R.rpe===v}" onclick="RLD.rpe=RLD.rpe===${v}?0:${v};render()">${v}</button>`).join('')}</div>
@@ -5626,7 +5631,7 @@ function rlSet(bi,f,v){RLD.b[bi][f]=v;if(f==='dur')rlRefreshCalc(bi)}
 function rlN(bi,d){const b=RLD.b[bi];b.n=Math.max(1,Math.min(60,(b.n||1)+d));if(!b.one){while(b.px.length<b.n)b.px.push(Object.assign({},b.px[b.px.length-1]||{m:'',s:''}));b.px.length=b.n}render()}
 function rlOne(bi,one){const b=RLD.b[bi];b.one=one;if(one)b.px=[b.px[0]||{m:'',s:''}];else{const f=b.px[0]||{m:'',s:''};b.px=Array.from({length:b.n},(_,i)=>Object.assign({},b.px[i]||f))}render()}
 function rlPm(bi,pm){const b=RLD.b[bi];if(b.pm===pm)return;const T=rlType(b.ty);if(T&&T.k==='d')b.px=b.px.map(x=>{const v=rlSec(x.m,x.s);if(!v)return x;return rlMS(pm==='r'?v*T.v/1000:v/T.v*1000)});b.pm=pm;render()}
-function rlAddBlock(){const last=RLD.b[RLD.b.length-1];RLD.b.push(rlNewBlock(last?last.ty:'d400'));render()}
+function rlAddBlock(){const last=RLD.b[RLD.b.length-1];RLD.b.push(rlNewBlock(last?last.ty:'d400',last?last.rs:''));render()}
 function rlRmBlock(bi){RLD.b.splice(bi,1);render()}
 function rlTySheet(bi){const g=(k,l)=>{const L=rlTypes().filter(x=>x.k===k&&!x.name);return L.length?`<div class="lbl">${l}</div><div class="chips">${L.map(x=>`<button class="chip" aria-pressed="${RLD.b[bi].ty===x.id}" onclick="rlTy(${bi},'${x.id}')">${esc(rlLab(x))}</button>`).join('')}</div>`:''};
   const C=(S.rlt||[]);
@@ -5643,9 +5648,9 @@ function rlCtSave(bi){const nm=val('rctn'),k=rlCtK,v=k==='c'?0:Math.round(num('r
   const name=nm||(k==='d'?v+' m':k==='t'?(v%60===0?v/60+' min':mmss(v)):t('rlKc'));
   const x={id:'u'+uid(),name,k,v};(S.rlt=S.rlt||[]).push(x);save();rlTy(bi,x.id)}
 function rlOut(b){const T=rlType(b.ty)||{k:'c'},ps=(b.one?[b.px[0]||{m:'',s:''}]:b.px).map(x=>rlSec(x.m,x.s));
-  return{ty:b.ty,n:Math.max(1,b.n||1),pm:T.k==='d'?(b.pm||'p'):'p',ps:ps.every(v=>!v)?[]:ps,dur:T.k==='c'?(pf(b.dur)||0):0,rest:(b.rest||'').trim()}}
+  return{ty:b.ty,n:Math.max(1,b.n||1),pm:T.k==='d'?(b.pm||'p'):'p',ps:ps.every(v=>!v)?[]:ps,dur:T.k==='c'?(pf(b.dur)||0):0,rs:Math.round(pf(b.rs)||0),rest:(b.rest||'').trim()}}
 function rlSave(){const R=RLD;if(!R)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(R.date))R.date=D;
-  const rec={id:R.id||uid(),date:R.date,b:R.b.map(rlOut),rpe:R.rpe||0,hr:Math.round(pf(R.hr)||0),mhr:Math.round(pf(R.mhr)||0),note:(R.note||'').trim()};
+  const rec={id:R.id||uid(),date:R.date,sf:R.sf||'',b:R.b.map(rlOut),rpe:R.rpe||0,hr:Math.round(pf(R.hr)||0),mhr:Math.round(pf(R.mhr)||0),note:(R.note||'').trim()};
   const L=rlAll(),i=L.findIndex(x=>String(x.id)===String(rec.id));if(i>=0)L[i]=rec;else L.push(rec);
   RLD=null;save();cStack=cStack.filter(x=>x.v!=='rle'&&x.v!=='rl');cvRep('rl');toast(t('rlSaved'))}
 let rlUnd=null;
@@ -5653,7 +5658,7 @@ function rlDel(id){const L=rlAll(),i=L.findIndex(x=>String(x.id)===String(id));i
 function rlUndo(){if(!rlUnd)return;rlAll().push(rlUnd);rlUnd=null;save();render()}
 Object.assign(I,{rlT:['Běžecký log','Running log'],rlSub:['Intervaly, tempa a kvalitní tréninky','Intervals, paces and quality sessions'],rlCnt:['{n}× tento měsíc','{n}× this month'],rlAdd:['Zapsat trénink','Log a session'],rlOpen:['Celý log','Open log'],
  rlNewT:['Nový trénink','New session'],rlEdT:['Úprava tréninku','Edit session'],rlType:['Typ','Type'],rlReps:['Opakování','Repetitions'],rlBlocks:['Počet úseků','Number of blocks'],rlDur:['Délka úseku (min)','Block length (min)'],
- rlPace:['Tempo','Pace'],rlRepTime:['Čas úseku','Rep time'],rlEach:['Zadat každé opakování zvlášť','Enter each repetition separately'],rlRest:['Pauza mezi úseky','Recovery between reps'],rlRestP:['např. 90 s klus, 200 m výklus','e.g. 90 s jog, 200 m'],rlRestS:['p','rec'],
+ rlPace:['Tempo','Pace'],rlRepTime:['Čas úseku','Rep time'],rlEach:['Zadat každé opakování zvlášť','Enter each repetition separately'],rlRest:['Pauza mezi úseky','Recovery between reps'],rlRestSec:['Pauza (s)','Rest (s)'],rlRestKind:['Druh pauzy','Rest type'],rlRestP:['klus, stání, chůze…','jog, standing, walk…'],rlSf:['Kde','Where'],rlSfAll:['Všude','Anywhere'],rlSf_out:['Venku','Outdoor'],rlSf_tm:['Pás','Treadmill'],rlSf_trk:['Ovál','Track'],rlRestS:['p','rec'],
  rlAvg:['Ø tempo','Avg pace'],rlAddBlock:['Přidat další část (např. 4× 200 m na konec)','Add another part (e.g. 4× 200 m at the end)'],rlRpe:['Náročnost (RPE)','Effort (RPE)'],rlRpeS:['RPE','RPE'],rlNoteP:['Jak se běželo, počasí, povrch…','How it felt, weather, surface…'],
  rlGd:['Úseky na vzdálenost','Distance reps'],rlGt:['Úseky na čas','Time reps'],rlGc:['Souvislé běhy','Continuous runs'],rlGu:['Vlastní','Custom'],rlNewType:['Vlastní typ','Custom type'],
  rlTyName:['Název','Name'],rlTyNameP:['např. 1200 m, Fartlek, Kopce 60 s','e.g. 1200 m, Fartlek, Hills 60 s'],rlTyKind:['Druh','Kind'],rlKd:['Vzdálenost','Distance'],rlKt:['Čas','Time'],rlKc:['Souvislý','Continuous'],rlKdV:['Délka úseku (m)','Rep length (m)'],rlKtV:['Délka úseku (s)','Rep length (s)'],
