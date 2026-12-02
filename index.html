@@ -278,7 +278,7 @@ div.er-b{cursor:default}
 .fpp .shc{display:flex;flex-direction:column;flex:1;min-height:0;padding:0;overflow:hidden}
 .fps{padding:2px 20px 0;flex:none}
 .fpb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px 20px 16px}
-.fpf{flex:none;padding:10px 20px 14px;border-top:1px solid var(--line)}
+.fpf{flex:none;padding:8px 20px 10px;border-bottom:1px solid var(--line)}
 .fsb{position:relative;margin:2px 0 4px}.fsb svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mut);pointer-events:none}.fsb input{padding-left:44px}
 .fpt{margin:6px 0 0;gap:0}.fpt button{flex:1 1 auto;padding:10px 6px 12px;font-size:13.5px}.fpt button[aria-selected="true"]::after{left:6px;right:6px}
 .fpr{padding:12px 0;gap:10px}
@@ -893,7 +893,6 @@ html{touch-action:manipulation}
 .hsn{display:flex!important;gap:5px;align-items:flex-start;color:var(--ink)!important;margin-top:4px;white-space:normal}.hsn .ic{width:13px;height:13px;flex:none;margin-top:2px}
 .xpin{cursor:pointer;background:color-mix(in srgb,var(--brand) 10%,var(--card))}.xph{display:flex;align-items:center;gap:8px;color:var(--brand)}.xph b{flex:1;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase}.xph .ic{width:16px;height:16px}.xpin p{margin:8px 0 0;white-space:pre-wrap;line-height:1.45}
 .wx{overflow:hidden}.ws{position:relative;touch-action:pan-y}
-.ws.swp::after{content:attr(data-del);position:absolute;top:0;bottom:0;left:calc(100% + 8px);width:140px;border-radius:14px;background:var(--bad);color:#fff;display:flex;align-items:center;padding-left:18px;font:800 14px var(--ff)}
 /* time segments */
 .tseg{display:flex;align-items:center;gap:6px}.tseg input{width:64px;text-align:center}.tseg span{font-weight:800;color:var(--mut)}
 /* running log */
@@ -918,6 +917,24 @@ html{touch-action:manipulation}
 .rlpg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}.rlpg>div{display:flex;align-items:center;gap:6px}.rlpg small{width:22px;color:var(--mut);font-weight:700}.rlpg .tseg input{width:52px}
 label.tg{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-weight:600;font-size:14px;cursor:pointer}label.tg input{width:22px;height:22px;accent-color:var(--brand)}
 .rlcalc{margin-top:10px;font-size:13px;color:var(--mut)}.rlcalc b{color:var(--ink)}
+
+/* v16 swipe + progress */
+.wx{position:relative}
+.ws.swp{background:var(--card);z-index:1;will-change:transform;border-radius:14px}
+.wsbg{position:absolute;z-index:0;border-radius:14px;background:var(--bad);color:#fff;display:flex;align-items:center;justify-content:flex-end;padding-right:18px;opacity:0;pointer-events:none;box-sizing:border-box}
+.wsbg span{display:flex;align-items:center;gap:7px;font:800 13.5px var(--ff);transform:scale(.85);transition:transform .18s cubic-bezier(.2,1.4,.4,1)}.wsbg .ic{width:19px;height:19px}
+.wsbg.arm span{transform:scale(1.08)}
+.pgl{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:-4px 0 10px;font:600 12.5px/1.35 var(--ff);color:var(--mut)}.pgl:empty{display:none}.pgl em{flex-basis:100%;font-style:normal;font-size:11.5px;opacity:.8}
+.pgl.sum{margin:0 0 8px}
+.pgb{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font:800 12px var(--ff);background:var(--chip);color:var(--ink)}
+.pgb.up{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.pgb.dn{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.pgw{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 2px 0}
+.rlct input{width:72px}
+/* v16: date/time fields never wider than their column (iOS gives them a large intrinsic width) */
+.f{grid-template-columns:repeat(4,minmax(0,1fr))}.f>*{min-width:0}
+input[type=date],input[type=time],input[type=datetime-local],input[type=month]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;text-align:left}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type=date]::-webkit-datetime-edit{padding:0}
 </style>
 </head>
 <body>
@@ -2091,14 +2108,14 @@ function vWork(){
   <div style="height:${a.rt?96:24}px"></div>`}
 function wStHtml(){const a=S.act,s=wStats(a);
   return `<div class="stat" style="grid-template-columns:repeat(3,1fr);gap:8px"><div><b>${s.done}<small style="font:500 13px var(--ff);color:var(--mut)"> / ${s.all}</small></b><span>${t('g_setsDone')}</span></div><div><b>${Math.round(s.vol).toLocaleString(lang?'en-GB':'cs-CZ')} kg</b><span>${t('g_vol')}</span></div><div><b>${s.ex}</b><span>${t('exN')}</span></div></div>`}
-function wUpd(){const e=document.getElementById('wst');if(e)e.innerHTML=wStHtml()}
+function wUpd(){const e=document.getElementById('wst');if(e)e.innerHTML=wStHtml();pgAll()}
 function wRenderEx(i){const e=document.getElementById('wx'+i);if(e)e.innerHTML=wExHtml(i)}
 function wExHtml(i){
   const a=S.act,x=a.exs[i],e=exOf(x.ex),G=GSET(),tm=isTime(x.ex),rp=G.rpe!=='off',ssi=wSsInfo()[i],eq=(e&&e[4])||'',plus=exPlus(x.ex);
   const cols=tm?(rp?'32px 56px 1fr 44px 38px':'32px 56px 1fr 38px'):(rp?'32px 56px 1fr 1fr 44px 38px':'32px 56px 1fr 1fr 38px');
   const rl=x.rest!==undefined?(x.rest>0?hms(x.rest):t('g_off')):(a.restOn?hms(G.rest):t('g_off')),ron=x.rest!==undefined?x.rest>0:!!a.restOn;
   let h=`<div class="wxh"><button class="wxn" onclick="gvGo('exd',${gkI(exId(x.ex))})">${esc(exLbl(x.ex))}</button>${ssi?`<span class="ssl">${ssi.t}</span>`:''}${exPl(x.ex)?`<button class="ib2" aria-label="${t('g_plates')}" onclick="plOpen(${i})">${IC.plate}</button>`:''}<button class="ib2" aria-label="${t('g_menu')}" onclick="wxMenu(${i})">${IC.more}</button></div>
-  <div class="wxm">${e?esc(mus(e[2])):''}${eq?' · '+esc(eq):''}</div><button class="wrt ${ron?'on':''}" onclick="wxRest(${i})" aria-label="${t('g_exRest')}">${IC.timer}<span>${t('g_restSets')}</span><b>${rl}</b></button><button class="wrt wnb ${x.note||exNotes()[exId(x.ex)]?'on':''}" onclick="wxNote(${i})" aria-label="${t('xnBtn')}">${IC.note}<span>${t('xnBtn')}</span></button>${wxNotesHtml(i)}
+  <div class="wxm">${e?esc(mus(e[2])):''}${eq?' · '+esc(eq):''}</div><div class="pgl" id="pg${i}">${pgLive(i)}</div><button class="wrt ${ron?'on':''}" onclick="wxRest(${i})" aria-label="${t('g_exRest')}">${IC.timer}<span>${t('g_restSets')}</span><b>${rl}</b></button><button class="wrt wnb ${x.note||exNotes()[exId(x.ex)]?'on':''}" onclick="wxNote(${i})" aria-label="${t('xnBtn')}">${IC.note}<span>${t('xnBtn')}</span></button>${wxNotesHtml(i)}
   <div class="wsr wsh" style="--cols:${cols}"><span>${t('g_set')}</span><span>${t('g_prev')}</span>${tm?'':`<span>${plus?'+kg':'kg'}</span>`}<span>${tm?t('secs'):t('reps')}</span>${rp?`<span>${G.rpe.toUpperCase()}</span>`:''}<span></span></div>`;
   const fl=wFlags(i);h+=x.sets.map((s,j)=>wSetHtml(i,j,cols,fl)).join('');
   return h+`<button class="wadd" onclick="wAddSet(${i})">+ ${t('g_addSet')}</button>`}
@@ -2465,10 +2482,10 @@ function gSum(){
   const pg=[];prs.forEach(p=>{let g=pg.find(q=>q.k===p.k);if(!g){g={k:p.k,L:[]};pg.push(g)}g.L.push(p)});
   const prc=prs.length?`<div class="card prc"><div class="prh">${IC.trophy}<b>${prs.length===1?t('g_nPr1'):t('g_nPr').replace('{n}',prs.length)}</b></div>${pg.map(g=>`<div class="prg"><button class="prx" onclick="gvGo('exd',${gkI(g.k)})"><b>${esc(exLbl(g.k))}</b>${IC.chv}</button>${g.L.map(p=>`<div class="prl"><span>${prLbl(p.ty)}${p.prev?`<small> · ${t('g_before')} ${prVal(p.ty,p.prev)}</small>`:''}</span><b>${prVal(p.ty,p.val)}</b></div>`).join('')}</div>`).join('')}</div>`:'';
   const exc=groups.map(g=>{const base=pos[g.k]||0;pos[g.k]=base+g.sets.length;let n=0;
-    return `<div class="card sx"><div class="wxh"><button class="wxn" onclick="gvGo('exd',${gkI(g.k)})">${esc(exLbl(g.k))}</button>${g.ss?`<span class="ssl">${IC.link}</span>`:''}</div>${wxSesNote(W,g.k)}${g.sets.map((s,i)=>{if(s.ty!=='w')n++;const lab=s.ty==='w'?'W':s.ty==='d'?'D':s.ty==='f'?'F':String(n),f=fl[g.k][base+i];
+    return `<div class="card sx"><div class="wxh"><button class="wxn" onclick="gvGo('exd',${gkI(g.k)})">${esc(exLbl(g.k))}</button>${g.ss?`<span class="ssl">${IC.link}</span>`:''}</div>${pgSum(W,g.k)}${wxSesNote(W,g.k)}${g.sets.map((s,i)=>{if(s.ty!=='w')n++;const lab=s.ty==='w'?'W':s.ty==='d'?'D':s.ty==='f'?'F':String(n),f=fl[g.k][base+i];
       return `<div class="sr ${f.length?'pr':''}"><span class="wb ty-${s.ty||'n'}">${lab}</span><span class="srv">${fmtSet(s,s.time)}</span><span class="srm">${rpTxt(s.rpe)}</span>${f.length?`<span class="prb">${IC.trophy}</span>`:''}</div>`}).join('')}</div>`}).join('');
   const head=gFresh?`<div class="dnb"><span class="dck">${IC.check}</span><b>${t('g_wDone')}</b></div>`:'';
-  return `${head}<div class="card"><div class="exh"><b style="font-size:18px">${esc(W.name||t('g_workout'))}</b><small>${dstr(W.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</small></div><div class="stat" style="grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px">${tile(W.dur?Math.max(1,Math.round(W.dur/60))+' <small>min</small>':'–',t('g_dur'))}${tile(Math.round(W.vol).toLocaleString(lang?'en-GB':'cs-CZ'),'kg')}${tile(W.n,t('setsN'))}${tile(W.nEx,t('exN'))}</div>${rsAvg(W)}${W.note?`<div class="note" style="margin-top:12px">${esc(W.note)}</div>`:''}</div>
+  return `${head}<div class="card"><div class="exh"><b style="font-size:18px">${esc(W.name||t('g_workout'))}</b><small>${dstr(W.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</small></div><div class="stat" style="grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px">${tile(W.dur?Math.max(1,Math.round(W.dur/60))+' <small>min</small>':'–',t('g_dur'))}${tile(Math.round(W.vol).toLocaleString(lang?'en-GB':'cs-CZ'),'kg')}${tile(W.n,t('setsN'))}${tile(W.nEx,t('exN'))}</div>${pgWk(W)}${rsAvg(W)}${W.note?`<div class="note" style="margin-top:12px">${esc(W.note)}</div>`:''}</div>
   ${prc}<h2>${t('g_muscleMap')}</h2><div class="card">${mapHtml(L,1)}</div>
   <h2>${t('g_exercises')}</h2>${exc}
   <div class="sacts"><button class="btn" onclick="wRepeat('${W.id}')">${IC.play}<span>${t('g_repeat')}</span></button><button class="btn ghost" onclick="wEdit('${W.id}')">${IC.edit}<span>${t('g_edit')}</span></button><button class="btn ghost" onclick="wTplFromSum('${W.id}')">${IC.layers}<span>${t('g_saveTpl')}</span></button><button class="btn ghost bad" onclick="wDelAsk('${W.id}')">${IC.trash}<span>${t('del')}</span></button></div>`}
@@ -3201,7 +3218,7 @@ function cVoSub(){if(!S.cardio.length)return'';const v=cVoNow(todayS());return v
 function cPrIcon(id){const h=cRecHeld(id).filter(k=>/^(t|L|E|V):/.test(k));return h.length?` <span class="prb">${IC.trophy}</span>`:''}
 function cRow(r){
   const b=cM(r)||cBase(r),pc=cPace(r),m1=[dTxt(r),hms(b.sec)].filter(Boolean).join(' · '),m2=[pc?pc.txt:'',b.hr?'♥ '+b.hr:''].filter(Boolean).join(' · ');
-  return `<button class="wr" onclick="cvGo('det','${r.id}')"><span class="cgi">${gIc(gOf(r))}</span><span class="wrl"><b class="cw">${esc(cTitle(r))}${cPrIcon(r.id)}</b><small>${cDate(r.date,{weekday:'short',day:'numeric',month:'numeric'})}${cStartT(r)?' · '+cStartT(r):''}${r.name?' · '+esc(r.name):''}</small></span><span class="crr"><b>${m1}</b><small>${m2||'&nbsp;'}</small></span>${IC.chv}</button>`}
+  return `<button class="wr" onclick="cvGo('det','${r.id}')"><span class="cgi">${gIc(gOf(r))}</span><span class="wrl"><b class="cw">${esc(cTitle(r))}${cPrIcon(r.id)}</b><small>${cDate(r.date,{weekday:'short',day:'numeric',month:'numeric'})}${cStartT(r)?' · '+cStartT(r):''}${r.name?' · '+esc(r.name):''}${r.sf?' · '+esc(sfLab(r)):''}</small></span><span class="crr"><b>${m1}</b><small>${m2||'&nbsp;'}</small></span>${IC.chv}</button>`}
 /* ---- hub ---- */
 function cStatHtml(){
   const st=cStAt(D),vo=cVoNow(D),ix=cIdx();
@@ -3268,13 +3285,13 @@ function cList(){
   return h+(L.length>cLimN?`<button class="btn ghost" style="margin-top:12px" onclick="cLimN+=30;render()">${t('g_more')}</button>`:'')}
 /* ---- log form ---- */
 function cLastSp(){const L=S.cardio.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);return L.length?spOf(L[0]):'run'}
-function cdBlank(sp){return{id:null,date:D,sp:sp||cLastSp(),dist:'',h:'',m:'',s:'',hr:'',mhr:'',elev:'',inc:'',fl:'',kcal:'',type:'easy',rpe:0,gear:'',z:['','','','',''],note:''}}
+function cdBlank(sp){return{id:null,date:D,sp:sp||cLastSp(),dist:'',h:'',m:'',s:'',hr:'',mhr:'',elev:'',inc:'',fl:'',kcal:'',type:'easy',rpe:0,gear:'',z:['','','','',''],note:'',sf:cLastSf(sp),sfc:''}}
 function cNew(sp){cd=cdBlank(sp);cvGo('log')}
 function cEdit(id){const r=S.cardio.find(x=>sameCid(x.id,id));if(!r)return;const s=spI(spOf(r)),tot=secs(r),x=v=>v>0?String(v):'';
   cd={id:r.id,date:r.date,sp:spOf(r),dist:r.km>0?String(s.u==='m'?Math.round(r.km*1000):r2(r.km)):'',h:tot>=3600?String(Math.floor(tot/3600)):'',m:String(Math.floor(tot%3600/60)),s:String(tot%60),hr:x(r.hr),mhr:x(r.mhr),elev:s.inc?'':x(r.elev),inc:x(r.inc),fl:x(r.fl),kcal:x(r.kcal),type:r.type||'easy',rpe:r.rpe||0,gear:r.gear?String(r.gear):'',z:[0,1,2,3,4].map(i=>(r.z&&r.z[i]>0)?String(r.z[i]):''),note:r.note||''};
-  cvGo('log')}
+  cd.sf=r.sf||'';cd.sfc=r.sfc||'';cvGo('log')}
 function cdRec(){const d=cd,s=spI(d.sp),dist=pf(d.dist),km=s.u==='m'?dist/1000:dist,tot=Math.round(pf(d.h)*3600+pf(d.m)*60+pf(d.s)),inc=pf(d.inc);
-  return{id:d.id||'draft',date:d.date,sport:s.g,sp:d.sp,km:km>0?km:0,min:Math.floor(tot/60),sec:tot%60,hr:Math.round(pf(d.hr))||0,mhr:Math.round(pf(d.mhr))||0,elev:Math.round(s.inc&&inc>0?km*1000*inc/100:pf(d.elev))||0,inc:s.inc?inc:0,fl:s.fl?Math.round(pf(d.fl)):0,kcal:Math.round(pf(d.kcal))||0,type:s.g==='run'?d.type:'',gear:d.gear,z:d.z.map(pf),rpe:d.rpe||0,note:d.note.trim()}}
+  return{id:d.id||'draft',date:d.date,sport:s.g,sp:d.sp,km:km>0?km:0,min:Math.floor(tot/60),sec:tot%60,hr:Math.round(pf(d.hr))||0,mhr:Math.round(pf(d.mhr))||0,elev:Math.round(s.inc&&inc>0?km*1000*inc/100:pf(d.elev))||0,inc:s.inc?inc:0,fl:s.fl?Math.round(pf(d.fl)):0,kcal:Math.round(pf(d.kcal))||0,type:s.g==='run'?d.type:'',gear:d.gear,z:d.z.map(pf),rpe:d.rpe||0,note:d.note.trim(),sf:(s.g==='run'||s.g==='walk')?(d.sf||''):'',sfc:d.sf==='cus'&&(s.g==='run'||s.g==='walk')?(d.sfc||'').trim():''}}
 function cPv(){
   const R=cdRec();if(!(R.min*60+R.sec>0))return `<div class="note" style="margin:0">${t('c_pvHint')}</div>`;
   const b=cLive(R),pc=cPace(R),P=cHRp(),it=[];
@@ -3303,7 +3320,7 @@ function cLog(){
   ${s.inc?`<div class="w2"><label for="cf_inc">${t('c_incl')}</label>${inp('inc','inc','')}</div>`:s.e?`<div class="w2"><label for="cf_elev">${t('elev')}</label>${inp('elev','elev','',"numeric")}</div>`:''}
   ${s.fl?`<div class="w2"><label for="cf_fl">${t('c_floors')}</label>${inp('fl','fl','',"numeric")}</div>`:''}
   <div class="w2"><label for="cf_kcal">${t('kcalIn')}</label>${inp('kcal','kcal','',"numeric")}</div></div>
-  ${g==='run'?`<div class="lbl">${t('rtype')}</div><div class="chips" id="cf_types">${cTypeChips()}</div>`:''}
+  ${g==='run'?`<div class="lbl">${t('rtype')}</div><div class="chips" id="cf_types">${cTypeChips()}</div>`:''}${g==='run'||g==='walk'?cSfHtml():''}
   <div class="lbl">${t('c_rpe')}</div><div class="chips rpe" id="cf_rpe">${cRpeChips()}</div><div class="note" style="margin:-4px 0 12px">${t('c_rpeNote')}</div>
   <div class="f"><div class="w4"><label for="cf_gear">${t('gearT')}</label><select id="cf_gear" onchange="cdIn('gear',this.value)">${gearOpts(g).replace(`value="${esc(cd.gear)}"`,`value="${esc(cd.gear)}" selected`)}</select></div></div>
   <details style="margin:14px 0 0" ${cd.z.some(v=>v)?'open':''}><summary>${t('c_zonesOpt')}</summary><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px">${[0,1,2,3,4].map(i=>`<div><input id="cf_z${i}" inputmode="decimal" value="${esc(cd.z[i])}" placeholder="Z${i+1}" aria-label="Z${i+1}" oninput="cdZ(${i},this.value)"></div>`).join('')}</div><div class="note">${t('c_zonesNote')}</div></details>
@@ -3367,7 +3384,7 @@ function cDet(){
   if(r.km>0)items.push(cSt3(dTxt(r),t('dist')));items.push(cSt3(hms(b.sec),t('c_time'),cStartT(r)?t('c_start')+' '+cStartT(r):''));
   if(pc)items.push(cSt3(pc.txt,pc.lab));
   if(r.elev>0)items.push(cSt3('+'+r.elev+' m',t('elev'),s.inc&&r.inc?nf(r.inc)+' %':''));
-  if(b.hr>0)items.push(cSt3(b.hr+' bpm',t('hr')));if(r.mhr>0)items.push(cSt3(r.mhr+' bpm',t('c_maxHr')));
+  if(b.hr>0)items.push(cSt3(b.hr+' bpm',t('hr')));if(r.sf)items.push(cSt3(esc(sfLab(r)),t('rlSf')));if(r.mhr>0)items.push(cSt3(r.mhr+' bpm',t('c_maxHr')));
   if(b.kcal>0)items.push(cSt3(b.kcal+' kcal',t('stKcal'),t('c_ks_'+b.ks)));
   items.push(cSt3(Math.round(b.load),t('c_load'),b.hr>0||r.hh||(r.z&&r.z.some(v=>v>0))?'':t(b.rpe>0?'c_ld_rpe':'c_ld_est')));
   if(g==='run'||g==='walk'){const ef=effOf(r);if(ef>0)items.push(cSt3(r2(ef),t('eff')))}
@@ -4301,7 +4318,7 @@ function fpTab(k){fpk.tab=k;fpk.q='';fpRender()}
 function fpHtml(){
   if(fpk.sel)return fpDetail();
   const sr=['search','saved','recipes'].includes(fpk.tab)?`<div class="fsb">${IC.search}<input id="fpq" type="search" autocomplete="off" placeholder="${t(fpk.tab==='search'?'fSearch':'fpFilter')}" value="${esc(fpk.q)}" oninput="fpIn(this.value)" aria-label="${t('fSearch')}"></div>`:'';
-  return `<div class="fps">${sr}${fpTabs()}</div><div class="fpb" id="fpb">${fpBody()}</div>${fpFoot()}`}
+  return `${fpFoot()}<div class="fps">${sr}${fpTabs()}</div><div class="fpb" id="fpb">${fpBody()}</div>`}
 function fpFoot(){
   if(fpk.mode==='recipe')return `<div class="fpf"><button class="btn ghost" onclick="rcShow()">${IC.back} ${t('rcBack')}</button></div>`;
   return fpk.added>0?`<div class="fpf"><button class="btn" onclick="shClose()">${t('fpDone')} · ${fpk.added} ${t('fpAdded')} · ${Math.round(fpk.addedK)} kcal</button></div>`:''}
@@ -4345,11 +4362,11 @@ function fpDetail(){
     head=`<b>${esc(s.rc.name)}</b><small>${nf(s.rc.serv||1)} ${t('rcPorc')} · ${Math.round(o.kcal)} kcal / ${t('rcPor1')}</small>`;
     amt=`<div class="w2"><label for="fpg">${t('rcServ')}</label><input id="fpg" inputmode="decimal" value="1" oninput="fpPrev()"></div>`;
     quick=`<div class="cs">${[.5,1,1.5,2,3].map(v=>`<button class="chip" onclick="fpSetG(${v})">${nf(v)}</button>`).join('')}</div>`}
-  return `<div class="fpb" id="fpb"><button class="fpback" onclick="fpBack()">${IC.back} ${t('c_back')}</button>
+  return `${fpFoot()}<div class="fpb" id="fpb"><button class="fpback" onclick="fpBack()">${IC.back} ${t('c_back')}</button>
   <div class="sel"><div class="item" style="padding:0 0 8px;border:0"><div>${head}</div></div><div class="f">${amt}${fpMealSel()}${fpDateSel()}</div>${quick}<div class="prev" id="fprev"></div><div id="fpmi"></div></div>
-  <button class="btn" onclick="fpAdd(false)">${t(fpk.mode==='plan'?'fpAddPlan':fpk.mode==='recipe'?'fpAddRc':'fpAddLog')}</button>
-  ${fpk.mode!=='recipe'?`<button class="btn ghost" style="margin-top:8px" onclick="fpAdd(true)">${t('fpAddMore')}</button>`:''}
-  ${s.kind==='f'&&s.it.tmp?`<button class="chip" style="margin-top:12px" onclick="fpSaveTmp()">${IC.star} ${t('fSaveCf')}</button>`:''}</div>${fpFoot()}`}
+  ${fpk.mode!=='recipe'?`<button class="btn" onclick="fpAdd(true)">${t('fpAddMore')}</button>`:''}
+  <button class="btn ${fpk.mode!=='recipe'?'ghost':''}" ${fpk.mode!=='recipe'?'style="margin-top:8px"':''} onclick="fpAdd(false)">${t(fpk.mode==='plan'?'fpAddPlan':fpk.mode==='recipe'?'fpAddRc':'fpAddLog')}</button>
+  ${s.kind==='f'&&s.it.tmp?`<button class="chip" style="margin-top:12px" onclick="fpSaveTmp()">${IC.star} ${t('fSaveCf')}</button>`:''}</div>`}
 function fpSetG(v){const e=document.getElementById('fpg');if(e){e.value=v;fpPrev()}}
 function fpPrev(){
   const s=fpk.sel,e=document.getElementById('fprev'),mi=document.getElementById('fpmi');if(!s||!e)return;const q=num('fpg');let o,mm=null,g=0;
@@ -5510,16 +5527,26 @@ try{if(!S.mig15){S.mig15=1;if(S.nu&&S.nu.ov&&Object.keys(S.nu.ov).length)S.nu.ov
 IC.pin='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg>';
 IC.note='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5M8 13h8M8 17h5"/></svg>';
 function exNotes(){return S.exNote=S.exNote||{}}
-/* ---- swipe to delete ---- */
-(function(){let el=null,sx=0,sy=0,dx=0,lock=0;
-  document.addEventListener('touchstart',e=>{const r=e.target.closest&&e.target.closest('.ws[data-i]');if(!r||!S.act||!e.touches||e.touches.length!==1){el=null;return}
-    el=r;sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=0;lock=0},{passive:true});
+/* ---- swipe to delete (v16: red layer stays behind, follows the finger, collapses smoothly) ---- */
+(function(){let el=null,bg=null,sx=0,sy=0,st=0,dx=0,lock=0,w=0,raf=0,armed=false;const TH=.36;
+  const paint=()=>{raf=0;if(!el)return;el.style.transform=`translate3d(${dx}px,0,0)`;
+    if(bg){const p=Math.min(1,-dx/(w*TH));bg.style.opacity=String(Math.max(0,p));const a=-dx>=w*TH;if(a!==armed){armed=a;bg.classList.toggle('arm',a)}}};
+  const mkBg=r=>{const b=document.createElement('div');b.className='wsbg';b.innerHTML=`<span>${IC.trash}<b>${t('del')}</b></span>`;
+    b.style.top=r.offsetTop+'px';b.style.height=r.offsetHeight+'px';b.style.left=r.offsetLeft+'px';b.style.width=r.offsetWidth+'px';r.parentElement.insertBefore(b,r);return b};
+  document.addEventListener('touchstart',e=>{const r=e.target.closest&&e.target.closest('.ws[data-i]');if(!r||!S.act||!e.touches||e.touches.length!==1||r.classList.contains('gone')){el=null;return}
+    el=r;w=r.offsetWidth||300;sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();dx=0;lock=0;armed=false;bg=null},{passive:true});
   document.addEventListener('touchmove',e=>{if(!el)return;const x=e.touches[0].clientX-sx,y=e.touches[0].clientY-sy;
-    if(!lock){if(x<-10&&Math.abs(x)>Math.abs(y)*1.3)lock=1;else if(Math.abs(y)>10||x>10){el.style.transform='';el=null;return}}
-    if(lock===1){e.preventDefault();dx=Math.min(0,x);el.classList.add('swp');el.style.transition='none';el.style.transform=`translateX(${dx}px)`}},{passive:false});
-  const end=()=>{if(!el)return;const r=el;el=null;
-    if(lock===1&&dx<-100){r.style.transition='transform .16s ease-in';r.style.transform='translateX(-120%)';setTimeout(()=>wSwDel(+r.dataset.i,+r.dataset.j),150)}
-    else{r.style.transition='transform .18s ease-out';r.style.transform='';setTimeout(()=>{r.style.transition='';r.classList.remove('swp')},200)}};
+    if(!lock){if(x<-8&&Math.abs(x)>Math.abs(y)*1.2){lock=1;el.classList.add('swp');el.style.transition='none';bg=mkBg(el);if(document.activeElement&&el.contains(document.activeElement))document.activeElement.blur()}
+      else if(Math.abs(y)>8||x>8){el=null;return}else return}
+    e.preventDefault();dx=x<0?(x<-w*.85?-w*.85+(x+w*.85)*.3:x):x*.15;if(!raf)raf=requestAnimationFrame(paint)},{passive:false});
+  const end=()=>{if(!el)return;const r=el,b=bg,v=dx/Math.max(1,Date.now()-st);el=null;if(raf){cancelAnimationFrame(raf);raf=0}
+    if(lock!==1)return;
+    if(-dx>=w*TH||(v<-.8&&dx<-60)){r.classList.add('gone');r.style.transition='transform .22s cubic-bezier(.4,0,.6,1)';r.style.transform=`translate3d(${-w-24}px,0,0)`;if(b){b.style.opacity='1';b.classList.add('arm')}
+      setTimeout(()=>{const h=r.offsetHeight;[r,b].forEach(x=>{if(!x)return;x.style.height=h+'px';x.style.overflow='hidden'});void r.offsetHeight;
+        [r,b].forEach(x=>{if(!x)return;x.style.transition='height .2s ease,margin .2s ease,opacity .2s ease';x.style.height='0px';x.style.marginTop='0px';x.style.marginBottom='0px';x.style.paddingTop='0px';x.style.paddingBottom='0px'});
+        setTimeout(()=>wSwDel(+r.dataset.i,+r.dataset.j),200)},210)}
+    else{r.style.transition='transform .34s cubic-bezier(.2,1.3,.4,1)';r.style.transform='translate3d(0,0,0)';if(b){b.style.transition='opacity .25s';b.style.opacity='0'}
+      setTimeout(()=>{r.style.transition='';r.style.transform='';r.classList.remove('swp');if(b)b.remove()},360)}};
   document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true});
 })();
 let wUnd=null;
@@ -5641,10 +5668,11 @@ let rlCtK='d';
 function rlCtOpen(bi){rlCtK='d';shShow(t('rlNewType'),rlCtHtml(bi))}
 function rlCtHtml(bi){return `<div class="f"><div class="w4"><label for="rctn">${t('rlTyName')}</label><input id="rctn" maxlength="30" placeholder="${esc(t('rlTyNameP'))}"></div></div>
   <div class="lbl">${t('rlTyKind')}</div><div class="seg2">${[['d',t('rlKd')],['t',t('rlKt')],['c',t('rlKc')]].map(([k,l])=>`<button aria-pressed="${rlCtK===k}" onclick="rlCtK='${k}';const n=document.getElementById('rctn').value;document.getElementById('shc').innerHTML=rlCtHtml(${bi});document.getElementById('rctn').value=n">${l}</button>`).join('')}</div>
-  ${rlCtK==='c'?'':`<div class="f" style="margin-top:12px"><div class="w4"><label for="rctv">${rlCtK==='d'?t('rlKdV'):t('rlKtV')}</label><input id="rctv" inputmode="numeric" placeholder="${rlCtK==='d'?'1200':'90'}"></div></div>`}
+  ${rlCtK==='c'?'':rlCtK==='d'?`<div class="f" style="margin-top:12px"><div class="w4"><label for="rctv">${t('rlKdV')}</label><input id="rctv" inputmode="numeric" placeholder="1200"></div></div>`
+    :`<div class="lbl" style="margin-top:12px">${t('rlKtV')}</div><div class="tseg rlct"><input id="rctm" inputmode="numeric" maxlength="3" placeholder="min" aria-label="min"><span>min</span><input id="rcts" inputmode="numeric" maxlength="2" placeholder="s" aria-label="s"><span>s</span></div>`}
   <button class="btn" style="margin-top:14px" onclick="rlCtSave(${bi})">${t('g_save')}</button>`}
-function rlCtSave(bi){const nm=val('rctn'),k=rlCtK,v=k==='c'?0:Math.round(num('rctv'));
-  if(k!=='c'&&!(v>0)){document.getElementById('rctv').focus();return}
+function rlCtSave(bi){const nm=val('rctn'),k=rlCtK,v=k==='c'?0:k==='t'?Math.round((num('rctm')||0)*60+(num('rcts')||0)):Math.round(num('rctv'));
+  if(k!=='c'&&!(v>0)){document.getElementById(k==='t'?'rctm':'rctv').focus();return}
   const name=nm||(k==='d'?v+' m':k==='t'?(v%60===0?v/60+' min':mmss(v)):t('rlKc'));
   const x={id:'u'+uid(),name,k,v};(S.rlt=S.rlt||[]).push(x);save();rlTy(bi,x.id)}
 function rlOut(b){const T=rlType(b.ty)||{k:'c'},ps=(b.one?[b.px[0]||{m:'',s:''}]:b.px).map(x=>rlSec(x.m,x.s));
@@ -5661,11 +5689,41 @@ Object.assign(I,{rlT:['Běžecký log','Running log'],rlSub:['Intervaly, tempa a
  rlPace:['Tempo','Pace'],rlRepTime:['Čas úseku','Rep time'],rlEach:['Zadat každé opakování zvlášť','Enter each repetition separately'],rlRest:['Pauza mezi úseky','Recovery between reps'],rlRestSec:['Pauza (s)','Rest (s)'],rlRestKind:['Druh pauzy','Rest type'],rlRestP:['klus, stání, chůze…','jog, standing, walk…'],rlSf:['Kde','Where'],rlSfAll:['Všude','Anywhere'],rlSf_out:['Venku','Outdoor'],rlSf_tm:['Pás','Treadmill'],rlSf_trk:['Ovál','Track'],rlRestS:['p','rec'],
  rlAvg:['Ø tempo','Avg pace'],rlAddBlock:['Přidat další část (např. 4× 200 m na konec)','Add another part (e.g. 4× 200 m at the end)'],rlRpe:['Náročnost (RPE)','Effort (RPE)'],rlRpeS:['RPE','RPE'],rlNoteP:['Jak se běželo, počasí, povrch…','How it felt, weather, surface…'],
  rlGd:['Úseky na vzdálenost','Distance reps'],rlGt:['Úseky na čas','Time reps'],rlGc:['Souvislé běhy','Continuous runs'],rlGu:['Vlastní','Custom'],rlNewType:['Vlastní typ','Custom type'],
- rlTyName:['Název','Name'],rlTyNameP:['např. 1200 m, Fartlek, Kopce 60 s','e.g. 1200 m, Fartlek, Hills 60 s'],rlTyKind:['Druh','Kind'],rlKd:['Vzdálenost','Distance'],rlKt:['Čas','Time'],rlKc:['Souvislý','Continuous'],rlKdV:['Délka úseku (m)','Rep length (m)'],rlKtV:['Délka úseku (s)','Rep length (s)'],
+ rlTyName:['Název','Name'],rlTyNameP:['např. 1200 m, Fartlek, Kopce 60 s','e.g. 1200 m, Fartlek, Hills 60 s'],rlTyKind:['Druh','Kind'],rlKd:['Vzdálenost','Distance'],rlKt:['Čas','Time'],rlKc:['Souvislý','Continuous'],rlKdV:['Délka úseku (m)','Rep length (m)'],rlKtV:['Délka úseku','Rep length'],
  rl_thr:['Threshold','Threshold'],rl_tempo:['Tempo','Tempo'],rl_z2:['Zóna 2','Zone 2'],rl_reg:['Regenerační','Recovery'],
  rlLast:['Ø tempo naposledy','Last avg pace'],rlBest:['nejlepší','best'],rlSess:['tréninků','sessions'],rlTrend:['Vývoj','Progress'],rlSince:['od','since'],rlQ:['kvalitní práce','quality work'],
  rlEmpty:['Zatím žádný zapsaný trénink. Zapiš první intervaly – uvidíš tu vývoj temp pro každý typ úseku.','No sessions yet. Log your first intervals – you will see how your pace develops for every rep type.'],
  rlSaved:['Trénink uložen do logu','Session saved'],rlDeleted:['Trénink smazán','Session deleted']});
+/* ===== v16: progress vs. last time (volume, or seconds for holds) ===== */
+function pgMetric(sets,tm,onlyDone){const W=sets.filter(s=>s.ty!=='w'&&(!onlyDone||s.done));if(!W.length)return null;
+  if(tm)return{v:W.reduce((a,s)=>a+(pf(s.reps)||0),0),u:'s',n:W.length};
+  const kg=W.some(s=>pf(s.kg)>0);return kg?{v:W.reduce((a,s)=>a+(pf(s.kg)||0)*(pf(s.reps)||0),0),u:'kg',n:W.length}:{v:W.reduce((a,s)=>a+(pf(s.reps)||0),0),u:'rep',n:W.length}}
+function pgFmt(m){return m.u==='s'?(m.v>=120?mmss(m.v)+' min':Math.round(m.v)+' s'):m.u==='kg'?fkcal(Math.round(m.v))+' kg':Math.round(m.v)+' '+t('g_repsS')}
+function pgPct(a,b){if(!a||!b||a.u!==b.u||!(a.v>0))return null;return (b.v-a.v)/a.v*100}
+function pgBadge(p){if(p==null)return '';const r=Math.round(p*10)/10,c=r>0.4?'up':r<-0.4?'dn':'eq';return `<b class="pgb ${c}">${r>0?'+':r<0?'−':'±'}${nf(Math.abs(Math.round(r)))} %</b>`}
+function pgLive(i){const a=S.act;if(!a)return '';const x=a.exs[i];if(!x)return '';const tm=isTime(x.ex),P=wPv(i),prev=pgMetric(P.n,tm,false);if(!prev||!(prev.v>0))return '';
+  const cur=pgMetric(x.sets,tm,true);
+  if(!cur)return `<span>${t('pgLast')} ${pgFmt(prev)}</span>`;
+  const p=pgPct(prev,cur),all=x.sets.filter(s=>s.ty!=='w').every(s=>s.done);
+  return `<span>${t('pgLast')} ${pgFmt(prev)} → ${t('pgNow')} ${pgFmt(cur)}</span>${pgBadge(p)}${!all&&p<0?`<em>${t('pgRun')}</em>`:''}`}
+function pgAll(){const a=S.act;if(!a)return;a.exs.forEach((x,i)=>{const e=document.getElementById('pg'+i);if(e)e.innerHTML=pgLive(i)})}
+function pgPrevSes(W,k){const L=gSes(k),i=L.findIndex(q=>sameId(q.wid,W.id));return i>0?L[i-1]:null}
+function pgSum(W,k){const pv=pgPrevSes(W,k);if(!pv)return '';const tm=isTime(k),a=pgMetric(pv.sets,tm,false),b=pgMetric(W.sets.filter(s=>exId(s.ex)===k),tm,false);const p=pgPct(a,b);if(p==null)return '';
+  return `<div class="pgl sum"><span>${t('pgVs')} ${dstr(pv.date,{day:'numeric',month:'numeric'})}: ${pgFmt(a)} → ${pgFmt(b)}</span>${pgBadge(p)}</div>`}
+function pgWk(W){let A=0,B=0,n=0;const ks=[...new Set(W.sets.map(s=>exId(s.ex)))];
+  ks.forEach(k=>{if(isTime(k))return;const pv=pgPrevSes(W,k);if(!pv)return;const a=pgMetric(pv.sets,false,false),b=pgMetric(W.sets.filter(s=>exId(s.ex)===k),false,false);if(!a||!b||a.u!=='kg'||b.u!=='kg')return;A+=a.v;B+=b.v;n++});
+  if(!n||!(A>0))return '';const p=(B-A)/A*100;
+  return `<div class="note pgw">${t('pgWk').replace('{n}',n)} ${pgBadge(p)}</div>`}
+Object.assign(I,{pgLast:['Minule','Last time'],pgNow:['teď','now'],pgVs:['Oproti','vs.'],pgRun:['ještě nejsou hotové všechny série','not all sets done yet'],g_repsS:['opak.','reps'],
+ pgWk:['Objem u stejných cviků jako minule ({n}):','Volume on the same exercises as last time ({n}):']});
+/* ===== v16: where an activity was done (track / outdoor / treadmill / custom) ===== */
+const CSF=['trk','out','tm','cus'];
+function sfLab(r){if(!r||!r.sf)return '';return r.sf==='cus'?(r.sfc||t('sfCus')):t('rlSf_'+r.sf)}
+function cLastSf(sp){const g=spI(sp||cLastSp()).g;const L=S.cardio.filter(r=>r.sf&&gOf(r)===g).sort((a,b)=>b.date.localeCompare(a.date));return L[0]?L[0].sf:''}
+function cSfHtml(){return `<div id="cf_sfw"><div class="lbl">${t('rlSf')}</div><div class="chips">${CSF.map(k=>`<button type="button" class="chip" aria-pressed="${cd.sf===k}" onclick="cdSf('${k}')">${k==='cus'?t('sfCus'):t('rlSf_'+k)}</button>`).join('')}</div>
+  ${cd.sf==='cus'?`<div class="f" style="margin:-2px 0 10px"><div class="w4"><input id="cf_sfc" maxlength="40" value="${esc(cd.sfc||'')}" placeholder="${esc(t('sfCusP'))}" oninput="cd.sfc=this.value" aria-label="${t('sfCus')}"></div></div>`:''}</div>`}
+function cdSf(k){if(!cd)return;cd.sf=cd.sf===k?'':k;const e=document.getElementById('cf_sfw');if(e)e.outerHTML=cSfHtml();if(cd.sf==='cus'){const i=document.getElementById('cf_sfc');if(i&&!i.value)i.focus()}}
+Object.assign(I,{sfCus:['Vlastní','Custom'],sfCusP:['např. hala, les, kopce','e.g. indoor hall, forest, hills']});
 
 render();
 </script>
